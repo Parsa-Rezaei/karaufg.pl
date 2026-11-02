@@ -6,14 +6,14 @@
    ===================================================================== */
 window.KARAOC_CONFIG = Object.freeze({
   siteName: 'Kalkulator Kary OC',
-  siteUrl: 'https://TWOJA-DOMENA.pl/',
+  siteUrl: 'https://karaufg.pl/',
 
   // Cena PDF w zł – musi być równa cenie produktu w Stripe i zmiennej EXPECTED_AMOUNT (w groszach).
   price: 14.99,
 
   // Link płatności Stripe (Payment Link, tylko BLIK), np. 'https://buy.stripe.com/abc123'.
   // Pusty = sprzedaż wyłączona (na komputerze lokalnym działa tryb demonstracyjny).
-  paymentUrl: '',
+  paymentUrl: 'https://buy.stripe.com/cNi8wR1vt38xcvogjJ83C00',
 
   // Weryfikacja płatności po stronie serwera (functions/api/verify.js na Cloudflare Pages).
   // Wymagana do sprzedaży – bez niej przycisk płatności się nie uruchomi.
@@ -24,9 +24,9 @@ window.KARAOC_CONFIG = Object.freeze({
 
   // Dane sprzedawcy do regulaminu i polityki prywatności.
   seller: Object.freeze({
-    name: '[imię i nazwisko / firma]',
-    address: '[adres]',
-    email: '[e-mail kontaktowy]',
+    name: 'Mohammad Parsa Rezaei',
+    address: 'ul. Politechniki 3B, pok. 717, 93-590 Łódź',
+    email: 'parsa.rezaei.2014@gmail.com',
     nip: ''
   }),
 
