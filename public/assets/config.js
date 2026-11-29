@@ -19,8 +19,12 @@ window.KARAOC_CONFIG = Object.freeze({
   // Wymagana do sprzedaży – bez niej przycisk płatności się nie uruchomi.
   verifyEndpoint: '/api/verify',
 
-  // Twój link partnerski do porównywarki OC (https://…).
-  affiliateUrl: '',
+  // Boksy partnerskie pod wynikiem kalkulatora (maks. 2). Pusty url = boks ukryty.
+  // Linki otwierają się w nowej karcie z rel="sponsored noopener" i etykietą „link partnerski / reklama”.
+  affiliates: Object.freeze([
+    Object.freeze({ id: 'oc-rankomat', text: 'Kup OC i uniknij kolejnej kary – porównaj oferty', url: '' }),
+    Object.freeze({ id: 'oc-mubi', text: 'Porównaj ceny OC w kilka minut', url: '' })
+  ]),
 
   // Dane sprzedawcy do regulaminu i polityki prywatności.
   seller: Object.freeze({

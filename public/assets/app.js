@@ -19,7 +19,6 @@
     price: Number.isFinite(RAW.price) && RAW.price > 0 && RAW.price < 1000 ? RAW.price : 14.99,
     paymentUrl: httpsUrl(RAW.paymentUrl),
     verifyEndpoint: /^\/[A-Za-z0-9/_-]{1,100}$/.test(RAW.verifyEndpoint || '') ? RAW.verifyEndpoint : '',
-    affiliateUrl: httpsUrl(RAW.affiliateUrl),
     seller: Object.freeze({ name: str(SELLER.name, ''), address: str(SELLER.address, ''), email: str(SELLER.email, ''), nip: str(SELLER.nip, '') }),
     ufgAddress: str(RAW.ufgAddress, 'Zarząd\nUbezpieczeniowego Funduszu Gwarancyjnego\nul. Płocka 9/11\n01-231 Warszawa'),
     lawDate: str(RAW.lawDate, ''),
@@ -29,6 +28,10 @@
   const IS_LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const DEMO = !CONFIG.paymentUrl && IS_LOCAL;
   const SALES_CONFIGURED = !!CONFIG.paymentUrl && !!CONFIG.verifyEndpoint;
+  // Boksy partnerskie (np. porównywarki OC): tylko z adresem https, maks. 2, wyświetlane wyłącznie pod wynikiem.
+  const AFFILIATES = Object.freeze((Array.isArray(RAW.affiliates) ? RAW.affiliates : [])
+    .map(a => (a && typeof a === 'object') ? { id: str(a.id, ''), text: str(a.text, ''), url: httpsUrl(a.url) } : null)
+    .filter(a => a && a.text && a.url).slice(0, 2));
 
   /* =====================================================================
      DANE USTAWOWE (art. 88 ustawy o ubezpieczeniach obowiązkowych)
@@ -326,6 +329,7 @@
     $('#k_reasonNote').textContent = (REASONS[S.f.k_reason] || REASONS.zakup).note;
     const box = $('#calcResult'), warn = $('#calcWarn');
     warn.innerHTML = '';
+    renderAffiliates(false);
     if (!validIso(inp.start) || !validIso(inp.end)) { box.innerHTML = '<p class="text-slate-500">Wpisz pierwszy i ostatni dzień bez OC (albo zaznacz „Nadal brak OC”), aby zobaczyć wynik.</p>'; lastCalc = null; return; }
     if (isoToT(inp.end) < isoToT(inp.start)) { box.innerHTML = '<p class="font-semibold text-red-700">Ostatni dzień przerwy nie może być wcześniejszy niż pierwszy.</p>'; lastCalc = null; return; }
     if (isoToT(inp.start) > isoToT(inp.today)) { box.innerHTML = '<p class="font-semibold text-red-700">Data początku przerwy jest w przyszłości.</p>'; lastCalc = null; return; }
@@ -336,13 +340,13 @@
       const fee = sg.feeA == null ? '<span class="text-amber-700">brak stawki w kalkulatorze</span>' : `<strong>${zl(sg.feeA)}</strong>`;
       const pctLabel = r.flat ? 'opłata stała' : `${sg.pct}% stawki`;
       const w = Math.min(100, (sg.days / maxBar) * 100);
-      const bar = r.flat ? '' : `<div class="relative mt-2 h-2.5 rounded-full bg-slate-200"><div class="h-2.5 rounded-full ${sg.tier === 2 ? 'bg-red-600' : sg.tier === 1 ? 'bg-amber-500' : 'bg-emerald-500'}" data-w="${w.toFixed(2)}"></div><span class="bar-mark" data-l="${((3 / maxBar) * 100).toFixed(2)}"></span><span class="bar-mark" data-l="${((14 / maxBar) * 100).toFixed(2)}"></span></div><div class="mt-1 flex justify-between text-[11px] text-slate-400"><span>0</span><span>3 dni</span><span>14 dni</span><span>15+</span></div>`;
-      return `<div class="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200"><div class="flex flex-wrap items-baseline justify-between gap-2"><span class="font-bold">${sg.year} r.</span><span class="text-sm text-slate-600">${fmtDate(sg.start)} – ${fmtDate(sg.end)} · ${dni(sg.days)} · ${pctLabel}</span><span>${fee}</span></div>${bar}</div>`;
+      const bar = r.flat ? '' : `<div class="relative mt-2 h-2.5 rounded-full bg-slate-200"><div class="h-2.5 rounded-full ${sg.tier === 2 ? 'bg-teal-800' : sg.tier === 1 ? 'bg-teal-600' : 'bg-teal-400'}" data-w="${w.toFixed(2)}"></div><span class="bar-mark" data-l="${((3 / maxBar) * 100).toFixed(2)}"></span><span class="bar-mark" data-l="${((14 / maxBar) * 100).toFixed(2)}"></span></div><div class="mt-1 flex justify-between text-[11px] text-slate-600"><span>0</span><span>3 dni</span><span>14 dni</span><span>15+</span></div>`;
+      return `<div class="rounded-xl bg-white p-3 ring-1 ring-slate-200"><div class="flex flex-wrap items-baseline justify-between gap-2"><span class="font-bold">${sg.year} r.</span><span class="text-sm text-slate-600">${fmtDate(sg.start)} – ${fmtDate(sg.end)} · ${dni(sg.days)} · ${pctLabel}</span><span>${fee}</span></div>${bar}</div>`;
     }).join('');
     const total = r.unknownA.length ? `${zl(r.totalA)} + nieznana stawka za ${r.unknownA.join(', ')} r.` : zl(r.totalA);
     box.innerHTML = `
       <p class="text-sm text-slate-500">Szacowana opłata UFG (${esc(CATEGORY_LABEL[inp.category])})</p>
-      <p class="text-4xl font-extrabold ${r.totalA >= 9000 ? 'text-red-700' : 'text-blue-950'}">${total}</p>
+      <p class="text-4xl font-semibold text-slate-900 tabular-nums">${total}</p>
       <p class="mt-1 text-sm text-slate-600">Łącznie ${dni(r.totalDays)} bez ochrony${r.crossYear ? ` w ${r.segments.length} latach kalendarzowych` : ''}.</p>
       <div class="mt-4 space-y-2">${rows}</div>`;
     applyDynStyles(box);
@@ -358,10 +362,10 @@
           maxInfo = ` Gdyby przerwa przekroczyła 14 dni w każdym z tych lat, łączna kwota wyniosłaby ${zl(sA)}${sB !== sA ? ` (stawki z roku przerwy) lub ${zl(sB)} (stawki z roku stwierdzenia)` : ''}.`;
         }
       }
-      notes.push(`<div class="rounded-2xl bg-amber-50 p-4 ring-1 ring-amber-300 text-sm text-amber-950"><p class="font-extrabold">⚠ Pułapka przełomu roku</p><p class="mt-1">Twoja przerwa obejmuje ${n} ${plural(n, 'rok kalendarzowy', 'lata kalendarzowe', 'lat kalendarzowych')}. Zgodnie z art. 88 ust. 3 ustawy okres bez ochrony ocenia się osobno w każdym roku – UFG może naliczyć <strong>${n} ${plural(n, 'opłatę', 'odrębne opłaty', 'odrębnych opłat')}</strong> (np. w osobnych wezwaniach).${maxInfo}</p></div>`);
+      notes.push(`<div class="rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200 text-sm text-slate-900"><p class="font-semibold">⚠ Pułapka przełomu roku</p><p class="mt-1">Twoja przerwa obejmuje ${n} ${plural(n, 'rok kalendarzowy', 'lata kalendarzowe', 'lat kalendarzowych')}. Zgodnie z art. 88 ust. 3 ustawy okres bez ochrony ocenia się osobno w każdym roku – UFG może naliczyć <strong>${n} ${plural(n, 'opłatę', 'odrębne opłaty', 'odrębnych opłat')}</strong> (np. w osobnych wezwaniach).${maxInfo}</p></div>`);
     }
     if (!r.unknownB && r.totalB !== r.totalA) {
-      notes.push(`<div class="rounded-2xl bg-blue-50 p-4 ring-1 ring-blue-200 text-sm text-blue-950"><p class="font-bold">Wariant: stawki z roku stwierdzenia (${inp.detectionYear} r.) – ${zl(r.totalB)}</p><p class="mt-1">Źródła są rozbieżne, czy za przerwę z wcześniejszego roku, wykrytą później, UFG stosuje stawkę z roku przerwy, czy z roku stwierdzenia. Porównaj obie kwoty z wezwaniem – jeśli UFG zastosował wyższą, zapytaj o podstawę wyliczenia.</p></div>`);
+      notes.push(`<div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 text-sm text-slate-900"><p class="font-bold">Wariant: stawki z roku stwierdzenia (${inp.detectionYear} r.) – ${zl(r.totalB)}</p><p class="mt-1">Źródła są rozbieżne, czy za przerwę z wcześniejszego roku, wykrytą później, UFG stosuje stawkę z roku przerwy, czy z roku stwierdzenia. Porównaj obie kwoty z wezwaniem – jeśli UFG zastosował wyższą, zapytaj o podstawę wyliczenia.</p></div>`);
     }
     if (r.unknownA.length) notes.push(`<div class="rounded-2xl bg-slate-100 p-4 text-sm">Brak stawek dla roku ${r.unknownA.join(', ')}. UFG ogłasza wysokość opłat na dany rok do 3 stycznia (art. 88 ust. 3a).</div>`);
     if (inp.ongoing) {
@@ -374,22 +378,22 @@
         const next = feeFor(inp.category, cur.year, thr);
         msg = `Za ${dni(diffDays(inp.today, when))} (${fmtDate(when)}) przekroczysz próg ${thr - 1} dni – opłata za ${cur.year} r. wzrośnie z ${zl(cur.feeA || 0)} do <strong>${next == null ? '—' : zl(next)}</strong>.`;
       } else msg = `Za ${cur.year} r. osiągnięto już maksymalną stawkę. Od 1 stycznia ${cur.year + 1} r. przerwa będzie liczona od nowa i może oznaczać kolejną opłatę.`;
-      notes.push(`<div class="rounded-2xl bg-red-50 p-4 ring-1 ring-red-200 text-sm text-red-900"><p class="font-extrabold">Nadal nie masz OC</p><p class="mt-1">${msg}</p><a data-aff href="#kup-oc" class="mt-3 inline-block rounded-lg bg-red-700 px-4 py-2 font-bold text-white hover:bg-red-800">Porównaj ceny OC i kup teraz →</a></div>`);
+      notes.push(`<div class="rounded-2xl bg-red-50 p-4 ring-1 ring-red-200 text-sm text-red-900"><p class="font-semibold">Nadal nie masz OC</p><p class="mt-1">${msg}</p></div>`);
     }
     const dl = deadlineInfo(S.f.k_delivery, inp.today);
     if (dl) notes.push(deadlineHtml(dl));
     warn.innerHTML = notes.join('<div class="h-3"></div>');
-    applyAffiliate(warn);
+    renderAffiliates(true);
 
     if (!S.rManual && r.totalA > 0) { $('#r_amount').value = r.totalA; renderRaty(); }
   }
   function deadlineHtml(dl) {
     const late = dl.daysLeft < 0;
-    const cls = late ? 'bg-red-50 ring-red-200 text-red-900' : dl.daysLeft <= 7 ? 'bg-amber-50 ring-amber-300 text-amber-950' : 'bg-emerald-50 ring-emerald-200 text-emerald-950';
+    const cls = late ? 'bg-red-50 ring-red-200 text-red-900' : dl.daysLeft <= 7 ? 'bg-amber-50 ring-amber-300 text-slate-900' : 'bg-teal-50 ring-teal-200 text-slate-900';
     const head = late ? `Termin z wezwania minął ${dni(-dl.daysLeft)} temu` : dl.daysLeft === 0 ? 'Termin upływa dziś' : `Pozostało ${dni(dl.daysLeft)}`;
     const shift = dl.shifted ? ` Termin nominalny (${fmtDate(dl.nominal)}) przypada na dzień wolny od pracy – zgodnie z art. 115 k.c. może upłynąć w najbliższy dzień roboczy, ale dla bezpieczeństwa działaj wcześniej.` : '';
     const what = late ? ' Opłata mogła stać się wymagalna – złóż pismo niezwłocznie i poproś o nieskierowanie sprawy do egzekucji.' : ' Do tego dnia zapłać, przedstaw dokumenty albo złóż wniosek o ulgę.';
-    return `<div class="rounded-2xl p-4 ring-1 text-sm ${cls}"><p class="font-extrabold">${head}</p><p class="mt-1">30 dni od doręczenia wezwania: <strong>${fmtDate(dl.effective)} (${weekday(dl.effective)})</strong>.${shift}${what}</p></div>`;
+    return `<div class="rounded-2xl p-4 ring-1 text-sm ${cls}"><p class="font-semibold">${head}</p><p class="mt-1">30 dni od doręczenia wezwania: <strong>${fmtDate(dl.effective)} (${weekday(dl.effective)})</strong>.${shift}${what}</p></div>`;
   }
 
   /* =====================================================================
@@ -409,7 +413,7 @@
     for (let i = 1; i <= n; i++) {
       const amt = i === n ? p.last : p.rate;
       left = Math.round((left - amt) * 100) / 100;
-      html += `<tr><td class="p-2">${i}</td><td class="p-2">${fmtDate(addMonths(first, i - 1))}</td><td class="p-2 text-right">${zl2(amt)}</td><td class="p-2 text-right text-blue-200">${zl2(Math.max(0, left))}</td></tr>`;
+      html += `<tr><td class="p-2">${i}</td><td class="p-2">${fmtDate(addMonths(first, i - 1))}</td><td class="p-2 text-right">${zl2(amt)}</td><td class="p-2 text-right text-slate-600">${zl2(Math.max(0, left))}</td></tr>`;
     }
     $('#r_schedule').innerHTML = html;
   }
@@ -436,7 +440,7 @@
 
   function renderBudgetSummary() {
     const b = budgetOf(S.f), amount = wizardAmount();
-    const tile = (label, val, cls = '') => `<div class="rounded-xl bg-slate-50 p-3 ring-1 ring-slate-200"><div class="text-xs text-slate-500">${label}</div><div class="text-lg font-extrabold ${cls}">${val}</div></div>`;
+    const tile = (label, val, cls = '') => `<div class="rounded-xl bg-white p-3 ring-1 ring-slate-200"><div class="text-xs text-slate-500">${label}</div><div class="text-lg font-semibold ${cls}">${val}</div></div>`;
     let html = tile('Dochody netto / mies.', zl(b.income), 'text-emerald-700') + tile('Stałe wydatki / mies.', zl(b.expenses), 'text-red-700') +
       tile('Saldo miesięczne', zl(b.balance), b.balance <= 0 ? 'text-red-700' : 'text-blue-950') +
       tile('Dochód na osobę', zl(Math.round(b.perPerson)), b.perPerson < b.criterion ? 'text-red-700' : '');
@@ -1060,12 +1064,12 @@
      ===================================================================== */
   let toastTimer = null;
   function toast(msg, ms = 3500) { const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, ms); }
-  function applyAffiliate(root = document) {
-    $$('[data-aff]', root).forEach(a => {
-      if (CONFIG.affiliateUrl) { a.href = CONFIG.affiliateUrl; a.target = '_blank'; a.rel = 'sponsored noopener noreferrer'; }
-      else { a.href = '#kup-oc'; a.removeAttribute('target'); }
-    });
-    if (root === document) $$('[data-aff-label]').forEach(el => { el.hidden = !CONFIG.affiliateUrl; });
+  function renderAffiliates(show) {
+    const box = $('#affBox');
+    if (!box) return;
+    if (!show || !AFFILIATES.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = AFFILIATES.map(a => `<a href="${esc(a.url)}" target="_blank" rel="sponsored noopener" data-aff-id="${esc(a.id)}" class="card flex min-h-11 items-center justify-between gap-3 hover:ring-teal-700"><span><span class="block font-semibold text-slate-900">${esc(a.text)}</span><span class="block text-xs text-slate-600">link partnerski / reklama</span></span><span aria-hidden="true" class="text-teal-700">→</span></a>`).join('');
+    box.hidden = false;
   }
   function applyConfigText() {
     const price = zl2(CONFIG.price);
@@ -1101,7 +1105,6 @@
     buildBudgetFields();
     applyInputLimits();
     applyConfigText();
-    applyAffiliate();
     $('#f_ufgAddr').value = CONFIG.ufgAddress;
     $('#f_letterDate').value = todayIso();
     $('#k_end').max = $('#k_start').max = todayIso();

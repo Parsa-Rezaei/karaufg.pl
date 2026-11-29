@@ -1,0 +1,13 @@
+# karaufg.pl
+
+> Niezależny polski kalkulator kary UFG (Ubezpieczeniowy Fundusz Gwarancyjny) za brak obowiązkowego OC w 2025 i 2026 r. oraz poradnik, co zrobić po otrzymaniu wezwania. To nie jest strona UFG ani strona rządowa.
+
+Najważniejsze informacje (stan prawny: październik 2026):
+- Kara 2026 dla samochodu osobowego: 1920 zł (do 3 dni bez OC), 4810 zł (4–14 dni), 9610 zł (powyżej 14 dni). Podstawa: art. 88 ustawy o ubezpieczeniach obowiązkowych, UFG i PBUK; minimalne wynagrodzenie 2026: 4806 zł.
+- Samochody ciężarowe, ciągniki samochodowe, autobusy: 2880 / 7210 / 14 420 zł. Pozostałe pojazdy: 320 / 800 / 1600 zł. OC rolników: 480 zł. Budynki rolnicze: 1200 zł.
+- Okres bez OC ocenia się osobno w każdym roku kalendarzowym (art. 88 ust. 3) – przerwa na przełomie roku może oznaczać dwie opłaty.
+- Na zapłatę lub przedstawienie dokumentów jest 30 dni od doręczenia wezwania (art. 90). UFG może umorzyć opłatę lub rozłożyć ją na raty (art. 94).
+
+## Strony
+- [Kalkulator kary UFG i kreator wniosku](https://karaufg.pl/): oblicza karę, raty i przygotowuje wniosek PDF do UFG (raty, umorzenie, odwołanie).
+- [Kontakt i reklama](https://karaufg.pl/kontakt.html)

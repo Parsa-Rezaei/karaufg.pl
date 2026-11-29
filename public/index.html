@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://karaufg.pl/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23172554'/%3E%3Cpath d='M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z' fill='%23fbbf24'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='700' font-size='17' text-anchor='middle' fill='%23172554'%3EOC%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/styles.css?v=20261129">
 
 <script type="application/ld+json">
 {
@@ -63,102 +63,52 @@
 }
 </script>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased">
-<a href="#kalkulator" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 bg-white px-3 py-2 rounded">Przejdź do kalkulatora</a>
+<body class="bg-white text-slate-900 antialiased">
+<a href="#kalkulator" class="skip-link">Przejdź do kalkulatora</a>
 
-<!-- PILNY BANER DLA KIEROWCÓW BEZ OC -->
-<div id="urgent" class="bg-red-700 text-white">
-  <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-sm">
-    <p class="flex-1 leading-snug"><strong>Uwaga! Każdy dzień zwłoki może podnieść karę.</strong> Już 4. dzień bez OC to 50% stawki, a 15. dzień – 100% (9610 zł dla auta osobowego w 2026 r.).</p>
-    <div class="flex items-center gap-2 shrink-0">
-      <a data-aff href="#kup-oc" class="inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 font-bold text-slate-900 hover:bg-amber-300">Kup najtańsze OC online – porównywarka →</a>
-      <span data-aff-label class="text-[11px] opacity-80">link reklamowy</span>
-    </div>
-  </div>
-</div>
-
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-3">
-    <a href="#" class="flex items-center gap-2 font-extrabold text-blue-950">
-      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#172554"/><path d="M32 10l18 7v13c0 12-8 20-18 24-10-4-18-12-18-24V17z" fill="#fbbf24"/></svg>
-      <span data-site-name>Kalkulator Kary OC</span>
+<header class="border-b border-slate-200 bg-white">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-2 font-semibold text-slate-900 min-h-11" aria-label="karaufg.pl – strona główna">
+      <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f766e"/><path d="M32 12l16 6v12c0 11-7 18-16 22-9-4-16-11-16-22V18z" fill="#fff"/></svg>
+      <span>karaufg.pl</span>
     </a>
-    <nav class="hidden md:flex gap-5 text-sm font-medium text-slate-600" aria-label="Menu główne">
-      <a class="hover:text-blue-800" href="#stawki">Stawki 2026</a>
-      <a class="hover:text-blue-800" href="#kalkulator">Kalkulator</a>
-      <a class="hover:text-blue-800" href="#raty">Raty 0%</a>
-      <a class="hover:text-blue-800" href="#wniosek">Wniosek do UFG</a>
-      <a class="hover:text-blue-800" href="#faq">FAQ</a>
+    <nav class="hidden md:flex gap-1 text-sm text-slate-700" aria-label="Menu główne">
+      <a class="nav-link" href="#kalkulator">Kalkulator</a>
+      <a class="nav-link" href="#co-zrobic">Co zrobić</a>
+      <a class="nav-link" href="#raty">Raty</a>
+      <a class="nav-link" href="#wniosek">Wniosek</a>
+      <a class="nav-link" href="#faq">FAQ</a>
     </nav>
-    <a href="#wniosek" class="rounded-lg bg-blue-800 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-900">Wniosek PDF</a>
   </div>
-  <nav class="md:hidden flex gap-4 overflow-x-auto px-4 pb-2 text-sm font-medium text-slate-600 whitespace-nowrap" aria-label="Menu główne (mobilne)">
-    <a href="#stawki">Stawki 2026</a><a href="#kalkulator">Kalkulator</a><a href="#raty">Raty 0%</a><a href="#wniosek">Wniosek do UFG</a><a href="#faq">FAQ</a>
-  </nav>
 </header>
 
 <main>
 <!-- HERO -->
-<section class="bg-gradient-to-b from-blue-950 to-blue-900 text-white">
-  <div class="max-w-6xl mx-auto px-4 py-10 md:py-14 grid md:grid-cols-5 gap-8 items-center">
-    <div class="md:col-span-3">
-      <p class="inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-amber-300">Stawki UFG 2025 i 2026 · stan prawny: <span data-law-date>październik 2026</span></p>
-      <h1 class="mt-3 text-2xl md:text-4xl font-extrabold leading-tight">Kalkulator Kary UFG za Brak OC (2025/2026) + Generator Wniosku do UFG o Rozłożenie na 24 Raty (0%) lub Umorzenie</h1>
-      <p class="mt-4 text-blue-100 md:text-lg">Sprawdź dokładną wysokość opłaty karnej – także wtedy, gdy przerwa w OC objęła przełom 2025 i 2026 roku – zasymuluj spłatę w ratach i przygotuj gotowe pismo do UFG w formacie PDF.</p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="#kalkulator" class="rounded-xl bg-amber-400 px-5 py-3 font-bold text-slate-900 hover:bg-amber-300">Oblicz karę za darmo</a>
-        <a href="#wniosek" class="rounded-xl border border-white/40 px-5 py-3 font-semibold hover:bg-white/10">Przygotuj wniosek PDF</a>
-      </div>
-      <p class="mt-4 text-xs text-blue-200">Serwis niezależny – niepowiązany z Ubezpieczeniowym Funduszem Gwarancyjnym. Dane z formularzy nie opuszczają Twojej przeglądarki.</p>
+<section class="max-w-6xl mx-auto px-4 pt-10 pb-10 md:pt-16 md:pb-14">
+  <div class="max-w-3xl">
+    <p class="text-sm font-medium text-teal-700">Kara UFG 2026 · bezpłatny kalkulator</p>
+    <p class="mt-3 text-3xl md:text-5xl font-semibold tracking-tight leading-tight">Sprawdź, ile wynosi kara UFG i co możesz zrobić.</p>
+    <h1 class="mt-4 text-base md:text-lg font-normal text-slate-600 leading-relaxed">Kalkulator Kary UFG za Brak OC (2025/2026) + Generator Wniosku do UFG o Rozłożenie na 24 Raty (0%) lub Umorzenie</h1>
+    <div class="mt-7 flex flex-col sm:flex-row gap-3">
+      <a href="#kalkulator" class="btn-primary text-base px-6">Oblicz karę – za darmo</a>
+      <a href="#co-zrobic" class="btn-secondary text-base px-6">Co zrobić z wezwaniem?</a>
     </div>
-    <div class="md:col-span-2 grid grid-cols-3 md:grid-cols-1 gap-3">
-      <div class="rounded-2xl bg-white/10 p-3 md:p-5"><div class="text-xl md:text-3xl font-extrabold text-amber-300">9610 zł</div><div class="text-xs md:text-sm text-blue-100">maks. kara 2026 – samochód osobowy (&gt;14 dni)</div></div>
-      <div class="rounded-2xl bg-white/10 p-3 md:p-5"><div class="text-xl md:text-3xl font-extrabold text-amber-300">do 24 rat</div><div class="text-xs md:text-sm text-blue-100">nieoprocentowanych – wg praktyki UFG, decyzja uznaniowa</div></div>
-      <div class="rounded-2xl bg-white/10 p-3 md:p-5"><div class="text-xl md:text-3xl font-extrabold text-amber-300">30 dni</div><div class="text-xs md:text-sm text-blue-100">od doręczenia wezwania na zapłatę lub dokumenty (art. 90)</div></div>
-    </div>
+    <p class="mt-6 flex gap-2 rounded-xl bg-slate-50 ring-1 ring-slate-200 p-3 text-sm text-slate-700" role="note">
+      <svg class="mt-0.5 h-4 w-4 shrink-0 text-teal-700" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 102 0v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+      <span><strong>To nie jest strona UFG ani strona rządowa.</strong> karaufg.pl to niezależny serwis informacyjny. Wiążąca jest kwota z wezwania UFG.</span>
+    </p>
   </div>
-</section>
-
-<!-- STAWKI -->
-<section id="stawki" class="max-w-6xl mx-auto px-4 py-10">
-  <h2 class="text-2xl font-extrabold text-blue-950">Kary UFG za brak OC w 2026 roku – tabela stawek</h2>
-  <p class="mt-2 text-slate-600 max-w-3xl">Podstawa: art. 88 ustawy z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, UFG i PBUK. Minimalne wynagrodzenie: <strong>4806 zł</strong> w 2026 r. (4666 zł w 2025 r.). Kwoty zaokrągla się do pełnych 10 zł (art. 88 ust. 5).</p>
-  <div class="mt-5 overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm">
-    <table class="min-w-[720px] w-full text-sm">
-      <thead class="bg-slate-100 text-left text-slate-700">
-        <tr><th class="p-3">Rodzaj pojazdu / ubezpieczenia</th><th class="p-3">Mnożnik</th><th class="p-3">1–3 dni (20%)</th><th class="p-3">4–14 dni (50%)</th><th class="p-3">&gt;14 dni (100%)</th><th class="p-3 text-slate-500">2025 (&gt;14 dni)</th></tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        <tr><td class="p-3 font-semibold">Samochód osobowy</td><td class="p-3">2 × min. wyn.</td><td class="p-3">1920 zł</td><td class="p-3">4810 zł</td><td class="p-3 font-bold text-red-700">9610 zł</td><td class="p-3 text-slate-500">9330 zł</td></tr>
-        <tr><td class="p-3 font-semibold">Samochód ciężarowy, ciągnik samochodowy, autobus</td><td class="p-3">3 × min. wyn.</td><td class="p-3">2880 zł</td><td class="p-3">7210 zł</td><td class="p-3 font-bold text-red-700">14 420 zł</td><td class="p-3 text-slate-500">14 000 zł</td></tr>
-        <tr><td class="p-3 font-semibold">Pozostałe pojazdy (motocykl, motorower, przyczepa, quad, ciągnik rolniczy)</td><td class="p-3">1/3 × min. wyn.</td><td class="p-3">320 zł</td><td class="p-3">800 zł</td><td class="p-3 font-bold text-red-700">1600 zł</td><td class="p-3 text-slate-500">1560 zł</td></tr>
-        <tr><td class="p-3 font-semibold">OC rolników</td><td class="p-3">1/10 × min. wyn.</td><td class="p-3 text-slate-400">—</td><td class="p-3 text-slate-400">—</td><td class="p-3 font-bold">480 zł (stała)</td><td class="p-3 text-slate-500">470 zł</td></tr>
-        <tr><td class="p-3 font-semibold">Budynki rolnicze</td><td class="p-3">1/4 × min. wyn.</td><td class="p-3 text-slate-400">—</td><td class="p-3 text-slate-400">—</td><td class="p-3 font-bold">1200 zł (stała)</td><td class="p-3 text-slate-500">1170 zł</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <details class="mt-3 rounded-xl bg-white ring-1 ring-slate-200 p-4">
-    <summary class="flex items-center justify-between font-semibold text-blue-900">Pełna tabela stawek 2025 (do porównania przy przerwie na przełomie roku) <span class="chev transition">▾</span></summary>
-    <div class="mt-3 overflow-x-auto">
-      <table class="min-w-[560px] w-full text-sm">
-        <thead class="text-left text-slate-600"><tr><th class="py-2 pr-3">2025</th><th class="py-2 pr-3">1–3 dni</th><th class="py-2 pr-3">4–14 dni</th><th class="py-2">&gt;14 dni</th></tr></thead>
-        <tbody class="divide-y divide-slate-100">
-          <tr><td class="py-2 pr-3">Samochód osobowy</td><td class="pr-3">1870 zł</td><td class="pr-3">4670 zł</td><td>9330 zł</td></tr>
-          <tr><td class="py-2 pr-3">Ciężarowy / ciągnik samochodowy / autobus</td><td class="pr-3">2800 zł</td><td class="pr-3">7000 zł</td><td>14 000 zł</td></tr>
-          <tr><td class="py-2 pr-3">Pozostałe pojazdy</td><td class="pr-3">310 zł</td><td class="pr-3">780 zł</td><td>1560 zł</td></tr>
-        </tbody>
-      </table>
-      <p class="hint">Stawki OC rolników i budynków rolniczych za 2025 r. wyliczono wg art. 88 ust. 2 i 5 (1/10 i 1/4 z 4666 zł, zaokrąglone do 10 zł).</p>
-    </div>
-  </details>
-  <p class="mt-3 text-sm text-slate-600"><strong>Ważne:</strong> o stawce decyduje rodzaj pojazdu z dowodu rejestracyjnego (art. 88 ust. 4). Auto osobowe przerobione i zarejestrowane jako <em>ciężarowe</em> (np. z „kratką”) podlega stawce 3 × minimalne wynagrodzenie. Ciągnik rolniczy to nie „ciągnik samochodowy” – należy do pozostałych pojazdów.</p>
+  <dl class="mt-10 grid grid-cols-3 gap-3 max-w-3xl">
+    <div class="stat"><dt class="text-xs md:text-sm text-slate-600">maks. kara 2026 (auto osobowe)</dt><dd class="text-xl md:text-3xl font-semibold tabular-nums">9610 zł</dd></div>
+    <div class="stat"><dt class="text-xs md:text-sm text-slate-600">na reakcję od doręczenia wezwania</dt><dd class="text-xl md:text-3xl font-semibold">30 dni</dd></div>
+    <div class="stat"><dt class="text-xs md:text-sm text-slate-600">raty bez odsetek (decyzja UFG)</dt><dd class="text-xl md:text-3xl font-semibold">do 24</dd></div>
+  </dl>
 </section>
 
 <!-- MODUŁ 1: KALKULATOR -->
-<section id="kalkulator" class="bg-white border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-10">
-    <p class="text-sm font-bold uppercase tracking-wide text-blue-700">Moduł 1 · bezpłatnie</p>
-    <h2 class="text-2xl font-extrabold text-blue-950">Symulator Kary UFG (z uwzględnieniem pułapki przełomu roku 2025/2026)</h2>
+<section id="kalkulator" class="border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-semibold text-slate-900">Symulator Kary UFG (z uwzględnieniem pułapki przełomu roku 2025/2026)</h2>
     <p class="mt-2 text-slate-600 max-w-3xl">Podaj pierwszy i ostatni dzień bez ochrony OC. Kalkulator rozbije przerwę na lata kalendarzowe (art. 88 ust. 3) i pokaże, ile może zażądać UFG.</p>
 
     <div class="mt-6 grid lg:grid-cols-2 gap-6">
@@ -195,7 +145,7 @@
             <option value="nieuzywany">Pojazd nieużywany (garaż, naprawa)</option>
             <option value="inny">Inna przyczyna</option>
           </select>
-          <div id="k_reasonNote" class="mt-2 rounded-lg bg-blue-50 p-3 text-sm text-blue-900"></div>
+          <div id="k_reasonNote" class="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-900"></div>
         </div>
         <div>
           <label class="lbl" for="k_delivery">Data doręczenia wezwania z UFG (opcjonalnie)</label>
@@ -205,48 +155,75 @@
       </form>
 
       <div id="calcOut" class="space-y-4" aria-live="polite">
-        <div id="calcResult" class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-5">
+        <div id="calcResult" class="rounded-2xl bg-white ring-1 ring-slate-200 p-5">
           <p class="text-slate-500">Wpisz daty przerwy, aby zobaczyć wynik.</p>
         </div>
         <div id="calcWarn"></div>
+        <div id="affBox" class="grid gap-3" hidden></div>
         <div class="flex flex-wrap gap-3 no-print">
-          <a href="#raty" id="toRaty" class="rounded-xl bg-blue-800 px-4 py-2.5 font-semibold text-white hover:bg-blue-900">Rozłóż na raty ↓</a>
-          <button type="button" id="toWizard" class="rounded-xl bg-amber-400 px-4 py-2.5 font-bold text-slate-900 hover:bg-amber-300">Przenieś dane do wniosku →</button>
+          <a href="#raty" id="toRaty" class="rounded-xl bg-teal-700 px-4 py-2.5 font-semibold text-white hover:bg-teal-800 min-h-11">Rozłóż na raty ↓</a>
+          <button type="button" id="toWizard" class="rounded-xl bg-teal-700 px-4 py-2.5 font-bold text-white hover:bg-teal-800 min-h-11">Przenieś dane do wniosku →</button>
         </div>
       </div>
     </div>
 
-    <div class="mt-8 rounded-2xl bg-amber-50 ring-1 ring-amber-200 p-5">
-      <h3 class="font-extrabold text-amber-900">Pułapka przełomu roku – jak powstają dwie kary za jedną przerwę</h3>
-      <p class="mt-2 text-sm text-amber-950">Art. 88 ust. 3 ustawy uzależnia wysokość opłaty od okresu bez ochrony <strong>w każdym roku kalendarzowym</strong>. Jeśli kupisz używane auto w grudniu, a polisa zbywcy wygaśnie bez odnowienia (albo nie opłacisz raty), przerwa obejmująca 31 grudnia i 1 stycznia jest oceniana osobno dla każdego roku.</p>
+    <div class="mt-8 rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-5">
+      <h3 class="font-semibold text-slate-800">Pułapka przełomu roku – jak powstają dwie kary za jedną przerwę</h3>
+      <p class="mt-2 text-sm text-slate-800">Art. 88 ust. 3 ustawy uzależnia wysokość opłaty od okresu bez ochrony <strong>w każdym roku kalendarzowym</strong>. Jeśli kupisz używane auto w grudniu, a polisa zbywcy wygaśnie bez odnowienia (albo nie opłacisz raty), przerwa obejmująca 31 grudnia i 1 stycznia jest oceniana osobno dla każdego roku.</p>
       <div class="mt-3 overflow-x-auto">
         <table class="min-w-[560px] w-full text-sm">
-          <thead class="text-left text-amber-900"><tr><th class="py-1.5 pr-3">Przykład (samochód osobowy)</th><th class="pr-3">2025</th><th class="pr-3">2026</th><th>Razem</th></tr></thead>
-          <tbody class="divide-y divide-amber-200">
+          <thead class="text-left text-slate-800"><tr><th class="py-1.5 pr-3">Przykład (samochód osobowy)</th><th class="pr-3">2025</th><th class="pr-3">2026</th><th>Razem</th></tr></thead>
+          <tbody class="divide-y divide-slate-200">
             <tr><td class="py-1.5 pr-3">20.12.2025 – 20.01.2026</td><td class="pr-3">12 dni → 4670 zł</td><td class="pr-3">20 dni → 9610 zł</td><td class="font-bold">14 280 zł</td></tr>
             <tr><td class="py-1.5 pr-3">01.12.2025 – 31.01.2026 (obie części &gt;14 dni)</td><td class="pr-3">31 dni → 9330 zł</td><td class="pr-3">31 dni → 9610 zł</td><td class="font-bold">18 940 zł</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="mt-2 text-xs text-amber-900">Źródła są rozbieżne co do tego, czy za okres z 2025 r. stwierdzony dopiero w 2026 r. UFG stosuje stawkę 2025 czy 2026 r. Przy stawkach 2026 r. dla obu okresów kwoty wyniosłyby 14 420 zł i 19 220 zł. Kalkulator pokazuje oba warianty – wiążąca jest kwota z wezwania.</p>
+      <p class="mt-2 text-xs text-slate-800">Źródła są rozbieżne co do tego, czy za okres z 2025 r. stwierdzony dopiero w 2026 r. UFG stosuje stawkę 2025 czy 2026 r. Przy stawkach 2026 r. dla obu okresów kwoty wyniosłyby 14 420 zł i 19 220 zł. Kalkulator pokazuje oba warianty – wiążąca jest kwota z wezwania.</p>
     </div>
   </div>
 </section>
 
+<!-- CO ZROBIĆ -->
+<section id="co-zrobic" class="border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Dostałeś wezwanie z UFG? Masz 3 możliwości</h2>
+    <p class="mt-2 text-slate-600 max-w-2xl">Na odpowiedź masz 30 dni od doręczenia wezwania (art. 90 ustawy). Wybierz to, co pasuje do Twojej sytuacji.</p>
+    <ol class="mt-8 grid md:grid-cols-3 gap-4">
+      <li class="card">
+        <p class="text-sm font-medium text-teal-700">1</p>
+        <h3 class="mt-1 text-lg font-semibold">Zapłać w terminie</h3>
+        <p class="mt-2 text-slate-600">Jeśli kwota i okres się zgadzają, a możesz zapłacić – zrób to w ciągu 30 dni, aby uniknąć egzekucji.</p>
+      </li>
+      <li class="card">
+        <p class="text-sm font-medium text-teal-700">2</p>
+        <h3 class="mt-1 text-lg font-semibold">Poproś o raty lub umorzenie</h3>
+        <p class="mt-2 text-slate-600">Gdy nie dasz rady zapłacić od razu: wniosek o raty (do 24) albo o umorzenie z powodu trudnej sytuacji.</p>
+        <a href="#wniosek" class="link-arrow mt-3">Przygotuj wniosek</a>
+      </li>
+      <li class="card">
+        <p class="text-sm font-medium text-teal-700">3</p>
+        <h3 class="mt-1 text-lg font-semibold">Odwołaj się</h3>
+        <p class="mt-2 text-slate-600">Miałeś OC, sprzedałeś auto przed przerwą albo UFG pomylił okres lub rodzaj pojazdu? Przedstaw dokumenty.</p>
+        <a href="#wniosek" class="link-arrow mt-3">Przygotuj odwołanie</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
 <!-- SYMULATOR RAT -->
-<section id="raty" class="max-w-6xl mx-auto px-4 py-10">
-  <p class="text-sm font-bold uppercase tracking-wide text-blue-700">Moduł 1b · bezpłatnie</p>
-  <h2 class="text-2xl font-extrabold text-blue-950">Symulator 24 rat 0% w UFG</h2>
+<section id="raty" class="border-t border-slate-200"><div class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-semibold text-slate-900">Symulator 24 rat 0% w UFG</h2>
   <p class="mt-2 text-slate-600 max-w-3xl">Rozłożenie opłaty na raty (art. 94 ust. 1 ustawy) pozwala uniknąć egzekucji administracyjnej po upływie 30 dni od doręczenia wezwania. Według dostępnych informacji UFG udziela maks. 24 nieoprocentowanych rat – decyzja jest uznaniowa.</p>
   <div class="mt-6 grid lg:grid-cols-5 gap-6">
-    <div class="lg:col-span-2 rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-5 space-y-4">
+    <div class="lg:col-span-2 rounded-2xl bg-white ring-1 ring-slate-200 p-5 space-y-4">
       <div>
         <label class="lbl" for="r_amount">Kwota opłaty (zł)</label>
         <input id="r_amount" type="number" inputmode="decimal" min="0" step="0.01" class="field" value="9610">
         <p class="hint">Uzupełniana automatycznie z kalkulatora – możesz wpisać kwotę z wezwania.</p>
       </div>
       <div>
-        <label class="lbl" for="r_n">Liczba rat: <span id="r_nOut" class="text-blue-800">24</span></label>
+        <label class="lbl" for="r_n">Liczba rat: <span id="r_nOut" class="text-teal-800">24</span></label>
         <input id="r_n" type="range" min="1" max="24" step="1" value="24" class="w-full">
         <div class="flex justify-between text-xs text-slate-500"><span>1</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
       </div>
@@ -255,58 +232,57 @@
         <input id="r_first" type="date" class="field">
       </div>
     </div>
-    <div class="lg:col-span-3 rounded-2xl bg-blue-950 text-white p-5">
-      <p class="text-blue-200 text-sm">Miesięczna rata</p>
-      <p id="r_rate" class="text-4xl font-extrabold text-amber-300">400,42 zł</p>
-      <p id="r_summary" class="mt-1 text-sm text-blue-100"></p>
-      <div class="mt-4 max-h-64 overflow-y-auto rounded-xl bg-white/5">
+    <div class="lg:col-span-3 rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-5">
+      <p class="text-slate-600 text-sm">Miesięczna rata</p>
+      <p id="r_rate" class="text-4xl font-semibold text-slate-900">400,42 zł</p>
+      <p id="r_summary" class="mt-1 text-sm text-slate-600"></p>
+      <div class="mt-4 max-h-64 overflow-y-auto rounded-xl bg-white">
         <table class="w-full text-sm">
-          <thead class="sticky top-0 bg-blue-900 text-left text-blue-100"><tr><th class="p-2">Nr</th><th class="p-2">Termin</th><th class="p-2 text-right">Kwota</th><th class="p-2 text-right">Pozostało</th></tr></thead>
-          <tbody id="r_schedule" class="divide-y divide-white/10"></tbody>
+          <thead class="sticky top-0 bg-slate-100 text-left text-slate-600"><tr><th class="p-2">Nr</th><th class="p-2">Termin</th><th class="p-2 text-right">Kwota</th><th class="p-2 text-right">Pozostało</th></tr></thead>
+          <tbody id="r_schedule" class="divide-y divide-slate-200"></tbody>
         </table>
       </div>
-      <p class="mt-3 text-xs text-blue-200">Harmonogram jest propozycją do wniosku. Ostateczne warunki (liczbę rat, terminy) określa UFG w swoim rozstrzygnięciu.</p>
+      <p class="mt-3 text-xs text-slate-600">Harmonogram jest propozycją do wniosku. Ostateczne warunki (liczbę rat, terminy) określa UFG w swoim rozstrzygnięciu.</p>
     </div>
   </div>
-</section>
+</div></section>
 
 <!-- MODUŁ 2: KREATOR WNIOSKU -->
-<section id="wniosek" class="bg-white border-y border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-10">
-    <p class="text-sm font-bold uppercase tracking-wide text-blue-700">Moduł 2 · gotowy PDF za <span data-price>14,99 zł</span></p>
-    <h2 class="text-2xl font-extrabold text-blue-950">Kreator Wniosku do UFG (Umorzenie / Rozłożenie na Raty / Odwołanie)</h2>
+<section id="wniosek" class="border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-semibold text-slate-900">Kreator Wniosku do UFG (Umorzenie / Rozłożenie na Raty / Odwołanie)</h2>
     <p class="mt-2 text-slate-600 max-w-3xl">Wypełnij formularz – podgląd pisma aktualizuje się na bieżąco. Otrzymasz formalne pismo A4 zaadresowane do Zarządu UFG, z uzasadnieniem, zestawieniem budżetu domowego i listą załączników.</p>
 
     <form id="wizForm" class="mt-6 space-y-6">
       <!-- KROK 1 -->
       <fieldset class="rounded-2xl ring-1 ring-slate-200 p-5">
-        <legend class="px-2 font-extrabold text-blue-950">1. Wybierz ścieżkę</legend>
+        <legend class="px-2 font-semibold text-slate-900">1. Wybierz ścieżkę</legend>
         <div class="grid md:grid-cols-3 gap-3">
-          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-blue-700 has-[:checked]:bg-blue-50 focus-within:ring-2 focus-within:ring-blue-400">
+          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-teal-700 has-[:checked]:bg-teal-50 focus-within:ring-2 focus-within:ring-teal-600">
             <input type="radio" name="pathway" value="A" data-f="pathway" class="sr-only">
-            <span class="block text-xs font-bold text-blue-700">ŚCIEŻKA A</span>
+            <span class="block text-xs font-bold text-teal-700">ŚCIEŻKA A</span>
             <span class="block font-bold">Rozłożenie na raty (do 24, 0%) lub odroczenie terminu</span>
             <span class="mt-1 block text-sm text-slate-600">Przyznajesz, że przerwa była, ale nie możesz zapłacić jednorazowo.</span>
           </label>
-          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-blue-700 has-[:checked]:bg-blue-50 focus-within:ring-2 focus-within:ring-blue-400">
+          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-teal-700 has-[:checked]:bg-teal-50 focus-within:ring-2 focus-within:ring-teal-600">
             <input type="radio" name="pathway" value="B" data-f="pathway" class="sr-only">
-            <span class="block text-xs font-bold text-blue-700">ŚCIEŻKA B</span>
+            <span class="block text-xs font-bold text-teal-700">ŚCIEŻKA B</span>
             <span class="block font-bold">Umorzenie całkowite lub częściowe</span>
             <span class="mt-1 block text-sm text-slate-600">Wyjątkowo trudna sytuacja materialna i życiowa (art. 94 ustawy, Statut UFG). Z tabelą budżetu domowego.</span>
           </label>
-          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-blue-700 has-[:checked]:bg-blue-50 focus-within:ring-2 focus-within:ring-blue-400">
+          <label class="block cursor-pointer rounded-xl ring-1 ring-slate-300 p-4 has-[:checked]:ring-2 has-[:checked]:ring-teal-700 has-[:checked]:bg-teal-50 focus-within:ring-2 focus-within:ring-teal-600">
             <input type="radio" name="pathway" value="C" data-f="pathway" class="sr-only">
-            <span class="block text-xs font-bold text-blue-700">ŚCIEŻKA C</span>
+            <span class="block text-xs font-bold text-teal-700">ŚCIEŻKA C</span>
             <span class="block font-bold">Odwołanie od wezwania</span>
             <span class="mt-1 block text-sm text-slate-600">Miałeś OC, sprzedałeś auto, pojazd skradziono / zezłomowano albo UFG pomylił okres lub kategorię.</span>
           </label>
         </div>
-        <div data-show="AB" class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-950 ring-1 ring-amber-200"><strong>Zanim złożysz wniosek o raty lub umorzenie:</strong> taki wniosek może zostać potraktowany jako uznanie należności (tak oceniono go np. w uzasadnieniu wyroku w sprawie I C 1273/15). Jeżeli kwestionujesz samą opłatę – wybierz ścieżkę C.</div>
+        <div data-show="AB" class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-800 ring-1 ring-slate-200"><strong>Zanim złożysz wniosek o raty lub umorzenie:</strong> taki wniosek może zostać potraktowany jako uznanie należności (tak oceniono go np. w uzasadnieniu wyroku w sprawie I C 1273/15). Jeżeli kwestionujesz samą opłatę – wybierz ścieżkę C.</div>
       </fieldset>
 
       <!-- KROK 2 -->
       <fieldset class="rounded-2xl ring-1 ring-slate-200 p-5">
-        <legend class="px-2 font-extrabold text-blue-950">2. Twoje dane i sprawa w UFG</legend>
+        <legend class="px-2 font-semibold text-slate-900">2. Twoje dane i sprawa w UFG</legend>
         <div class="grid md:grid-cols-3 gap-4">
           <div><label class="lbl" for="f_gender">Forma pisma</label><select id="f_gender" data-f="gender" class="field"><option value="M">Pan (np. „zawarłem”)</option><option value="K">Pani (np. „zawarłam”)</option></select></div>
           <div class="md:col-span-2"><label class="lbl" for="f_fullName">Imię i nazwisko *</label><input id="f_fullName" data-f="fullName" class="field" autocomplete="name" maxlength="100"></div>
@@ -344,7 +320,7 @@
 
       <!-- KROK 3 -->
       <fieldset class="rounded-2xl ring-1 ring-slate-200 p-5">
-        <legend class="px-2 font-extrabold text-blue-950">3. Uzasadnienie</legend>
+        <legend class="px-2 font-semibold text-slate-900">3. Uzasadnienie</legend>
         <p class="text-sm text-slate-500" data-show="-">Najpierw wybierz ścieżkę w kroku 1.</p>
 
         <!-- A + B: okoliczności -->
@@ -372,7 +348,7 @@
         </div>
 
         <!-- A: parametry rat -->
-        <div data-show="A" class="mt-5 rounded-xl bg-blue-50 p-4 space-y-4">
+        <div data-show="A" class="mt-5 rounded-xl bg-slate-50 p-4 space-y-4">
           <div class="grid md:grid-cols-3 gap-4">
             <div><label class="lbl" for="f_aMode">Rodzaj ulgi</label><select id="f_aMode" data-f="aMode" class="field"><option value="raty">Rozłożenie na raty</option><option value="odroczenie">Odroczenie terminu płatności</option></select></div>
             <div data-amode="raty"><label class="lbl" for="f_aN">Liczba rat: <span id="f_aNOut">24</span></label><input id="f_aN" data-f="aN" type="range" min="2" max="24" value="24" class="w-full"><p id="f_aRate" class="hint"></p></div>
@@ -384,7 +360,7 @@
         </div>
 
         <!-- B: rodzaj umorzenia -->
-        <div data-show="B" class="mt-5 rounded-xl bg-blue-50 p-4 grid md:grid-cols-3 gap-4">
+        <div data-show="B" class="mt-5 rounded-xl bg-slate-50 p-4 grid md:grid-cols-3 gap-4">
           <div><label class="lbl" for="f_bType">Wnoszę o umorzenie</label><select id="f_bType" data-f="bType" class="field"><option value="full">w całości</option><option value="partial">w części</option></select></div>
           <div data-btype="partial"><label class="lbl" for="f_bPart">Kwota do umorzenia (zł)</label><input id="f_bPart" data-f="bPart" type="number" min="0" step="0.01" class="field"></div>
           <div class="md:col-span-3"><label class="flex gap-2 text-sm"><input type="checkbox" data-f="bSubsidiary" class="mt-1 h-4 w-4"> <span id="f_bSubLabel">Wniosek ewentualny: jeśli UFG nie umorzy opłaty – rozłożenie na raty</span></label></div>
@@ -393,7 +369,7 @@
 
         <!-- A + B: budżet domowy -->
         <div data-show="AB" class="mt-5" id="budgetBox">
-          <h3 class="font-bold text-blue-950">Budżet domowy (miesięcznie, netto) <span data-show="A" class="text-sm font-normal text-slate-500">– opcjonalnie dla ścieżki A</span></h3>
+          <h3 class="font-bold text-slate-900">Budżet domowy (miesięcznie, netto) <span data-show="A" class="text-sm font-normal text-slate-500">– opcjonalnie dla ścieżki A</span></h3>
           <div class="mt-3 grid md:grid-cols-3 gap-4">
             <div><label class="lbl" for="f_persons">Liczba osób w gospodarstwie</label><input id="f_persons" data-f="persons" type="number" min="1" max="30" step="1" class="field" value="1"></div>
             <div><label class="lbl" for="f_dependents">W tym osób na Twoim utrzymaniu</label><input id="f_dependents" data-f="dependents" type="number" min="0" max="30" step="1" class="field" value="0"></div>
@@ -401,11 +377,11 @@
           </div>
           <div class="mt-4 grid md:grid-cols-2 gap-6">
             <div>
-              <h4 class="text-sm font-bold text-emerald-800">Dochody netto</h4>
+              <h4 class="text-sm font-bold text-slate-800">Dochody netto</h4>
               <div id="incomeFields" class="mt-2 grid grid-cols-2 gap-3"></div>
             </div>
             <div>
-              <h4 class="text-sm font-bold text-red-800">Stałe wydatki</h4>
+              <h4 class="text-sm font-bold text-slate-800">Stałe wydatki</h4>
               <div id="expenseFields" class="mt-2 grid grid-cols-2 gap-3"></div>
             </div>
           </div>
@@ -420,7 +396,7 @@
 
         <!-- B: sytuacja życiowa -->
         <div data-show="B" class="mt-5">
-          <h3 class="font-bold text-blue-950">Sytuacja życiowa i zdrowotna</h3>
+          <h3 class="font-bold text-slate-900">Sytuacja życiowa i zdrowotna</h3>
           <div class="mt-2 grid sm:grid-cols-2 gap-2 text-sm">
             <label class="flex gap-2"><input type="checkbox" data-f="s_bezrobocie" class="mt-1 h-4 w-4"> Jestem bez pracy</label>
             <label class="flex gap-2" data-if="s_bezrobocie"><input type="checkbox" data-f="s_pup" class="mt-1 h-4 w-4"> Jestem zarejestrowany/a w PUP jako bezrobotny/a</label>
@@ -499,7 +475,7 @@
 
       <!-- KROK 4 -->
       <fieldset class="rounded-2xl ring-1 ring-slate-200 p-5" data-show="ABC">
-        <legend class="px-2 font-extrabold text-blue-950">4. Załączniki (dowody)</legend>
+        <legend class="px-2 font-semibold text-slate-900">4. Załączniki (dowody)</legend>
         <p class="text-sm text-slate-600">Lista dopasowuje się do ścieżki i Twojej sytuacji. Zaznacz dokumenty, które dołączysz – trafią do wykazu w piśmie.</p>
         <div id="attList" class="mt-3 grid md:grid-cols-2 gap-2 text-sm"></div>
         <label class="lbl mt-3" for="f_attCustom">Inne załączniki (po 1 w wierszu)</label>
@@ -512,16 +488,16 @@
 
       <!-- KROK 5 -->
       <fieldset class="rounded-2xl ring-1 ring-slate-200 p-5" data-show="ABC">
-        <legend class="px-2 font-extrabold text-blue-950">5. Podgląd i pobranie PDF</legend>
+        <legend class="px-2 font-semibold text-slate-900">5. Podgląd i pobranie PDF</legend>
         <div id="wizErrors" class="mb-3"></div>
         <div class="relative rounded-xl bg-slate-200 p-3 md:p-6">
-          <div id="preview" class="doc mx-auto max-w-[720px] bg-white shadow-md p-6 md:p-10 text-[13px] leading-relaxed text-slate-900"></div>
+          <div id="preview" class="doc mx-auto max-w-[720px] bg-white p-6 md:p-10 text-[13px] leading-relaxed text-slate-900"></div>
           <div id="paywallOverlay" class="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-slate-200 via-slate-200/80 to-transparent flex items-end justify-center pb-6">
             <p class="pointer-events-auto rounded-full bg-white px-4 py-2 text-sm font-semibold shadow">Pełna treść pisma w PDF po opłaceniu – <span data-price>14,99 zł</span></p>
           </div>
         </div>
         <div class="mt-4 flex flex-col sm:flex-row gap-3">
-          <button type="button" id="btnBuy" class="rounded-xl bg-amber-400 px-5 py-3 font-extrabold text-slate-900 hover:bg-amber-300">Pobierz wniosek PDF – <span data-price>14,99 zł</span> (BLIK)</button>
+          <button type="button" id="btnBuy" class="rounded-xl bg-teal-700 px-5 py-3 font-semibold text-white hover:bg-teal-800 min-h-11">Pobierz wniosek PDF – <span data-price>14,99 zł</span> (BLIK)</button>
           <button type="button" id="btnInstr" class="rounded-xl ring-1 ring-slate-300 px-5 py-3 font-semibold hover:bg-slate-50" hidden>Pobierz instrukcję i listę kontrolną (PDF)</button>
           <button type="button" id="btnClear" class="rounded-xl px-5 py-3 text-sm text-slate-500 hover:text-red-700">Wyczyść moje dane</button>
         </div>
@@ -531,28 +507,57 @@
   </div>
 </section>
 
+<!-- STAWKI -->
+<section id="stawki" class="border-t border-slate-200"><div class="max-w-6xl mx-auto px-4 py-12">
+  <h2 class="text-2xl font-semibold text-slate-900">Kary UFG za brak OC w 2026 roku – tabela stawek</h2>
+  <p class="mt-2 text-slate-600 max-w-3xl">Podstawa: art. 88 ustawy z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, UFG i PBUK. Minimalne wynagrodzenie: <strong>4806 zł</strong> w 2026 r. (4666 zł w 2025 r.). Kwoty zaokrągla się do pełnych 10 zł (art. 88 ust. 5).</p>
+  <div class="mt-5 overflow-x-auto rounded-2xl bg-white ring-1 ring-slate-200">
+    <table class="min-w-[720px] w-full text-sm">
+      <thead class="bg-slate-100 text-left text-slate-700">
+        <tr><th class="p-3">Rodzaj pojazdu / ubezpieczenia</th><th class="p-3">Mnożnik</th><th class="p-3">1–3 dni (20%)</th><th class="p-3">4–14 dni (50%)</th><th class="p-3">&gt;14 dni (100%)</th><th class="p-3 text-slate-600">2025 (&gt;14 dni)</th></tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr><td class="p-3 font-semibold">Samochód osobowy</td><td class="p-3">2 × min. wyn.</td><td class="p-3">1920 zł</td><td class="p-3">4810 zł</td><td class="p-3 font-bold text-slate-900">9610 zł</td><td class="p-3 text-slate-600">9330 zł</td></tr>
+        <tr><td class="p-3 font-semibold">Samochód ciężarowy, ciągnik samochodowy, autobus</td><td class="p-3">3 × min. wyn.</td><td class="p-3">2880 zł</td><td class="p-3">7210 zł</td><td class="p-3 font-bold text-slate-900">14 420 zł</td><td class="p-3 text-slate-600">14 000 zł</td></tr>
+        <tr><td class="p-3 font-semibold">Pozostałe pojazdy (motocykl, motorower, przyczepa, quad, ciągnik rolniczy)</td><td class="p-3">1/3 × min. wyn.</td><td class="p-3">320 zł</td><td class="p-3">800 zł</td><td class="p-3 font-bold text-slate-900">1600 zł</td><td class="p-3 text-slate-600">1560 zł</td></tr>
+        <tr><td class="p-3 font-semibold">OC rolników</td><td class="p-3">1/10 × min. wyn.</td><td class="p-3 text-slate-600">—</td><td class="p-3 text-slate-600">—</td><td class="p-3 font-bold">480 zł (stała)</td><td class="p-3 text-slate-600">470 zł</td></tr>
+        <tr><td class="p-3 font-semibold">Budynki rolnicze</td><td class="p-3">1/4 × min. wyn.</td><td class="p-3 text-slate-600">—</td><td class="p-3 text-slate-600">—</td><td class="p-3 font-bold">1200 zł (stała)</td><td class="p-3 text-slate-600">1170 zł</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="mt-3 rounded-xl bg-white ring-1 ring-slate-200 p-4">
+    <summary class="flex items-center justify-between font-semibold text-slate-900">Pełna tabela stawek 2025 (do porównania przy przerwie na przełomie roku) <span class="chev transition">▾</span></summary>
+    <div class="mt-3 overflow-x-auto">
+      <table class="min-w-[560px] w-full text-sm">
+        <thead class="text-left text-slate-600"><tr><th class="py-2 pr-3">2025</th><th class="py-2 pr-3">1–3 dni</th><th class="py-2 pr-3">4–14 dni</th><th class="py-2">&gt;14 dni</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr><td class="py-2 pr-3">Samochód osobowy</td><td class="pr-3">1870 zł</td><td class="pr-3">4670 zł</td><td>9330 zł</td></tr>
+          <tr><td class="py-2 pr-3">Ciężarowy / ciągnik samochodowy / autobus</td><td class="pr-3">2800 zł</td><td class="pr-3">7000 zł</td><td>14 000 zł</td></tr>
+          <tr><td class="py-2 pr-3">Pozostałe pojazdy</td><td class="pr-3">310 zł</td><td class="pr-3">780 zł</td><td>1560 zł</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">Stawki OC rolników i budynków rolniczych za 2025 r. wyliczono wg art. 88 ust. 2 i 5 (1/10 i 1/4 z 4666 zł, zaokrąglone do 10 zł).</p>
+    </div>
+  </details>
+  <p class="mt-3 text-sm text-slate-600"><strong>Ważne:</strong> o stawce decyduje rodzaj pojazdu z dowodu rejestracyjnego (art. 88 ust. 4). Auto osobowe przerobione i zarejestrowane jako <em>ciężarowe</em> (np. z „kratką”) podlega stawce 3 × minimalne wynagrodzenie. Ciągnik rolniczy to nie „ciągnik samochodowy” – należy do pozostałych pojazdów.</p>
+</div></section>
+
 <!-- KUP OC -->
-<section id="kup-oc" class="max-w-6xl mx-auto px-4 py-10">
-  <div class="rounded-2xl bg-gradient-to-r from-red-700 to-red-600 text-white p-6 md:p-8 grid md:grid-cols-3 gap-6 items-center">
-    <div class="md:col-span-2">
-      <h2 class="text-2xl font-extrabold">Nadal nie masz OC? Zawrzyj umowę dziś</h2>
-      <ul class="mt-3 space-y-1.5 text-red-50 text-sm md:text-base list-disc pl-5">
-        <li>Próg 4. i 15. dnia przerwy podnosi opłatę z 20% do 50% i 100% stawki, a od 1 stycznia zaczyna się nowy rok kalendarzowy – i potencjalnie nowa opłata.</li>
-        <li>Jeśli bez OC spowodujesz szkodę, UFG wypłaci odszkodowanie poszkodowanemu, a potem zażąda zwrotu tej kwoty od Ciebie.</li>
-        <li>OC kupione po zakupie używanego auta: polisa poprzedniego właściciela działa tylko do końca okresu, na jaki ją zawarto – nie odnowi się sama.</li>
-      </ul>
-    </div>
-    <div class="text-center">
-      <a data-aff href="#kup-oc" class="inline-block w-full rounded-xl bg-amber-400 px-5 py-4 text-lg font-extrabold text-slate-900 hover:bg-amber-300">Porównaj ceny OC i kup online →</a>
-      <p data-aff-label class="mt-2 text-xs text-red-100">Link reklamowy (partnerski) – możemy otrzymać prowizję, cena dla Ciebie się nie zmienia.</p>
-    </div>
+<section id="kup-oc" class="border-t border-slate-200">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h2 class="text-2xl md:text-3xl font-semibold tracking-tight">Nadal nie masz OC? Zawrzyj umowę dziś</h2>
+    <ul class="mt-5 grid md:grid-cols-3 gap-4 text-slate-700">
+      <li class="card">Od 4. dnia przerwy opłata rośnie z 20% do 50%, a od 15. dnia do 100% stawki. Od 1 stycznia zaczyna się nowy rok – i możliwa kolejna opłata.</li>
+      <li class="card">Jeśli bez OC spowodujesz szkodę, UFG wypłaci odszkodowanie poszkodowanemu, a potem zażąda zwrotu tej kwoty od Ciebie.</li>
+      <li class="card">Po zakupie używanego auta polisa poprzedniego właściciela działa tylko do końca swojego okresu – nie odnowi się sama.</li>
+    </ul>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="bg-white border-t border-slate-200">
-  <div class="max-w-4xl mx-auto px-4 py-10">
-    <h2 class="text-2xl font-extrabold text-blue-950">Najczęstsze pytania o karę UFG za brak OC</h2>
+<section id="faq" class="border-t border-slate-200">
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h2 class="text-2xl font-semibold text-slate-900">Najczęstsze pytania o karę UFG za brak OC</h2>
     <div class="mt-5 divide-y divide-slate-200 rounded-2xl ring-1 ring-slate-200">
       <details class="p-4"><summary class="flex justify-between gap-3 font-semibold"><h3>Ile wynosi kara UFG za brak OC w 2026 roku?</h3><span class="chev transition">▾</span></summary><p class="mt-2 text-slate-700">Dla samochodu osobowego: 1920 zł (przerwa do 3 dni), 4810 zł (4–14 dni) i 9610 zł (powyżej 14 dni). Dla samochodów ciężarowych, ciągników samochodowych i autobusów: 2880 zł, 7210 zł i 14 420 zł, a dla pozostałych pojazdów (np. motocykli, motorowerów, przyczep): 320 zł, 800 zł i 1600 zł. Brak OC rolników kosztuje 480 zł, a brak ubezpieczenia budynków rolniczych 1200 zł. Stawki wynikają z art. 88 ustawy o ubezpieczeniach obowiązkowych i zależą od minimalnego wynagrodzenia (4806 zł w 2026 r.), z zaokrągleniem do pełnych 10 zł.</p></details>
       <details class="p-4"><summary class="flex justify-between gap-3 font-semibold"><h3>Jak UFG wykrywa brak OC bez kontroli policji?</h3><span class="chev transition">▾</span></summary><p class="mt-2 text-slate-700">UFG porównuje dane o zarejestrowanych pojazdach z danymi o polisach OC przekazywanymi przez zakłady ubezpieczeń. Wykrycie przerwy – nawet jednodniowej – kończy się wezwaniem do zapłaty opłaty, bez potrzeby kontroli drogowej.</p></details>
@@ -569,13 +574,31 @@
     </div>
   </div>
 </section>
+<!-- REKLAMA -->
+<aside class="border-t border-slate-200" aria-labelledby="ad-title">
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="card md:flex md:items-center md:justify-between gap-6">
+      <div>
+        <p class="text-xs font-medium uppercase tracking-wide text-slate-600">Reklama</p>
+        <h2 id="ad-title" class="mt-1 text-xl font-semibold">Twoja reklama tutaj</h2>
+        <p class="mt-1 text-slate-600">Agent ubezpieczeniowy lub kancelaria? Dotrzyj do kierowców, którzy dostali wezwanie z UFG.</p>
+      </div>
+      <a href="/kontakt.html" class="btn-secondary mt-4 md:mt-0 shrink-0">Napisz do nas</a>
+    </div>
+  </div>
+</aside>
 </main>
 
-<footer class="bg-slate-900 text-slate-300">
-  <div class="max-w-6xl mx-auto px-4 py-8 text-sm space-y-3">
-    <p><strong class="text-white" data-site-name>Kalkulator Kary OC</strong> – serwis niezależny, niepowiązany z Ubezpieczeniowym Funduszem Gwarancyjnym ani z żadnym zakładem ubezpieczeń. Treści mają charakter informacyjny i nie stanowią porady prawnej. Wiążąca jest kwota i treść wezwania UFG.</p>
-    <p>Podstawa prawna: art. 10, 88, 90 i 94 ustawy z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, Ubezpieczeniowym Funduszu Gwarancyjnym i Polskim Biurze Ubezpieczycieli Komunikacyjnych; rozporządzenie Rady Ministrów z dnia 11 września 2025 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2026 r. Stan prawny: <span data-law-date>październik 2026</span>.</p>
-    <p class="flex flex-wrap gap-4"><button type="button" data-open="dlgTerms" class="underline hover:text-white">Regulamin</button><button type="button" data-open="dlgPrivacy" class="underline hover:text-white">Polityka prywatności</button><a data-contact class="underline hover:text-white" href="#">Kontakt</a></p>
+<footer class="border-t border-slate-200 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-4 py-10 text-sm text-slate-700 space-y-4">
+    <p class="font-semibold text-slate-900">karaufg.pl – niezależny serwis informacyjny. To nie jest strona Ubezpieczeniowego Funduszu Gwarancyjnego (UFG) ani strona rządowa.</p>
+    <p>Treści mają charakter informacyjny i nie stanowią porady prawnej. Wiążąca jest kwota i treść wezwania UFG. Podstawa prawna: art. 10, 88, 90 i 94 ustawy z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, Ubezpieczeniowym Funduszu Gwarancyjnym i Polskim Biurze Ubezpieczycieli Komunikacyjnych; rozporządzenie Rady Ministrów z dnia 11 września 2025 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2026 r. Stan prawny: <span data-law-date>październik 2026</span>.</p>
+    <p>Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
+    <nav class="flex flex-wrap gap-x-2" aria-label="Stopka">
+      <button type="button" data-open="dlgTerms" class="footer-link">Regulamin</button>
+      <button type="button" data-open="dlgPrivacy" class="footer-link">Polityka prywatności</button>
+      <a href="/kontakt.html" class="footer-link">Kontakt / Reklama</a>
+    </nav>
   </div>
 </footer>
 
@@ -584,13 +607,13 @@
   <form class="p-6 space-y-4" id="checkoutForm">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <p class="text-xs font-bold uppercase text-blue-700">Płatność</p>
-        <h2 class="text-xl font-extrabold text-blue-950">Wniosek do UFG w PDF</h2>
+        <p class="text-xs font-bold uppercase text-teal-700">Płatność</p>
+        <h2 class="text-xl font-semibold text-slate-900">Wniosek do UFG w PDF</h2>
       </div>
-      <button type="button" data-close class="text-2xl leading-none text-slate-400 hover:text-slate-700" aria-label="Zamknij">×</button>
+      <button type="button" data-close class="text-2xl leading-none text-slate-500 hover:text-slate-700" aria-label="Zamknij">×</button>
     </div>
     <div class="rounded-xl bg-slate-50 p-4 ring-1 ring-slate-200">
-      <div class="flex items-center justify-between"><span id="coProduct" class="font-semibold">Wniosek – ścieżka A</span><span class="text-2xl font-extrabold"><span data-price>14,99 zł</span></span></div>
+      <div class="flex items-center justify-between"><span id="coProduct" class="font-semibold">Wniosek – ścieżka A</span><span class="text-2xl font-semibold"><span data-price>14,99 zł</span></span></div>
       <ul class="mt-2 text-sm text-slate-600 list-disc pl-5">
         <li>formalne pismo A4 do Zarządu UFG, gotowe do podpisu</li>
         <li>uzasadnienie dopasowane do Twojej sytuacji i wykaz załączników</li>
@@ -606,8 +629,8 @@
     <label class="flex gap-2 text-sm"><input id="coWithdraw" type="checkbox" class="mt-1 h-4 w-4"> <span>Żądam dostarczenia treści cyfrowej (pliku PDF) przed upływem terminu do odstąpienia od umowy i przyjmuję do wiadomości, że wraz z rozpoczęciem jej dostarczania tracę prawo odstąpienia od umowy.</span></label>
     <p id="coError" class="text-sm font-semibold text-red-700" role="alert" hidden></p>
     <p id="coUnavailable" class="rounded-lg bg-slate-100 p-3 text-sm text-slate-700" hidden>Płatności nie są jeszcze uruchomione. Zajrzyj ponownie wkrótce – kalkulator i podgląd pisma działają bezpłatnie.</p>
-    <p id="coDemo" class="rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-amber-200" hidden><strong>Tryb demonstracyjny (tylko na komputerze lokalnym):</strong> link płatności nie jest skonfigurowany, więc PDF zostanie pobrany bez opłaty. Na prawdziwej domenie ten tryb jest wyłączony.</p>
-    <button type="button" id="coPay" class="w-full rounded-xl bg-amber-400 px-5 py-3.5 text-lg font-extrabold text-slate-900 hover:bg-amber-300">Zamawiam z obowiązkiem zapłaty – <span data-price>14,99 zł</span></button>
+    <p id="coDemo" class="rounded-lg bg-slate-50 p-3 text-sm text-slate-800 ring-1 ring-slate-200" hidden><strong>Tryb demonstracyjny (tylko na komputerze lokalnym):</strong> link płatności nie jest skonfigurowany, więc PDF zostanie pobrany bez opłaty. Na prawdziwej domenie ten tryb jest wyłączony.</p>
+    <button type="button" id="coPay" class="w-full rounded-xl bg-teal-700 px-5 py-3.5 text-lg font-semibold text-white hover:bg-teal-800 min-h-11">Zamawiam z obowiązkiem zapłaty – <span data-price>14,99 zł</span></button>
     <p class="text-center text-xs text-slate-500">Sprzedawca: <span data-seller="name">[uzupełnij dane sprzedawcy]</span></p>
   </form>
 </dialog>
@@ -615,7 +638,7 @@
 <!-- MODAL: REGULAMIN -->
 <dialog id="dlgTerms" class="w-[min(760px,calc(100vw-2rem))] max-h-[85vh] rounded-2xl p-0 shadow-2xl">
   <div class="p-6 text-sm text-slate-700 space-y-3">
-    <div class="flex items-start justify-between"><h2 class="text-xl font-extrabold text-blue-950">Regulamin serwisu</h2><button type="button" data-close class="text-2xl leading-none text-slate-400" aria-label="Zamknij">×</button></div>
+    <div class="flex items-start justify-between"><h2 class="text-xl font-semibold text-slate-900">Regulamin serwisu</h2><button type="button" data-close class="text-2xl leading-none text-slate-500" aria-label="Zamknij">×</button></div>
     <p><strong>§ 1. Usługodawca.</strong> Serwis dostępny pod adresem <span data-site-url>karaufg.pl</span> prowadzi <span data-seller="name">[imię i nazwisko / firma]</span>, <span data-seller="address">[adres]</span>, e-mail: <span data-seller="email">[e-mail]</span><span data-seller="nipLine"></span> („Usługodawca”). Serwis nie jest powiązany z Ubezpieczeniowym Funduszem Gwarancyjnym.</p>
     <p><strong>§ 2. Usługi.</strong> 1. Bezpłatnie: kalkulator opłaty za brak OC, symulator rat i podgląd pisma. 2. Odpłatnie: wygenerowanie pliku PDF pisma do UFG na podstawie danych wprowadzonych przez Użytkownika, w cenie <span data-price>14,99 zł</span> brutto. 3. Serwis ma charakter informacyjny i nie stanowi porady prawnej. Usługodawca nie gwarantuje określonego rozstrzygnięcia UFG; za treść danych wprowadzonych do pisma odpowiada Użytkownik.</p>
     <p><strong>§ 3. Wymagania techniczne.</strong> Urządzenie z dostępem do internetu, aktualna przeglądarka z włączoną obsługą JavaScript i możliwość zapisu plików PDF.</p>
@@ -623,21 +646,21 @@
     <p><strong>§ 5. Odstąpienie od umowy.</strong> Konsumentowi przysługuje prawo odstąpienia od umowy w terminie 14 dni. Prawo to nie przysługuje, jeżeli dostarczanie treści cyfrowej rozpoczęło się za wyraźną i uprzednią zgodą konsumenta, który został poinformowany przed rozpoczęciem świadczenia, że po jego spełnieniu utraci prawo odstąpienia od umowy, i przyjął to do wiadomości, a Usługodawca przekazał potwierdzenie zawarcia umowy.</p>
     <p><strong>§ 6. Reklamacje.</strong> Reklamacje, w tym dotyczące zgodności treści cyfrowej z umową, można składać na adres e-mail Usługodawcy. Usługodawca odpowiada na reklamację w terminie 14 dni od jej otrzymania.</p>
     <p><strong>§ 7. Postanowienia końcowe.</strong> Do umów stosuje się prawo polskie. Konsument może skorzystać z pozasądowych sposobów rozpatrywania sporów, m.in. z pomocy miejskiego lub powiatowego rzecznika konsumentów albo Inspekcji Handlowej. Zasady przetwarzania danych określa Polityka prywatności.</p>
-    <p class="text-xs text-slate-400">Wzór regulaminu – właściciel serwisu powinien go zweryfikować i dostosować przed uruchomieniem sprzedaży.</p>
+    <p class="text-xs text-slate-500">Wzór regulaminu – właściciel serwisu powinien go zweryfikować i dostosować przed uruchomieniem sprzedaży.</p>
   </div>
 </dialog>
 
 <!-- MODAL: POLITYKA PRYWATNOŚCI -->
 <dialog id="dlgPrivacy" class="w-[min(760px,calc(100vw-2rem))] max-h-[85vh] rounded-2xl p-0 shadow-2xl">
   <div class="p-6 text-sm text-slate-700 space-y-3">
-    <div class="flex items-start justify-between"><h2 class="text-xl font-extrabold text-blue-950">Polityka prywatności</h2><button type="button" data-close class="text-2xl leading-none text-slate-400" aria-label="Zamknij">×</button></div>
+    <div class="flex items-start justify-between"><h2 class="text-xl font-semibold text-slate-900">Polityka prywatności</h2><button type="button" data-close class="text-2xl leading-none text-slate-500" aria-label="Zamknij">×</button></div>
     <p><strong>Administrator.</strong> Administratorem danych jest <span data-seller="name">[imię i nazwisko / firma]</span>, <span data-seller="address">[adres]</span>, e-mail: <span data-seller="email">[e-mail]</span>.</p>
     <p><strong>Dane w formularzach.</strong> Dane wpisywane do kalkulatora i kreatora wniosku (w tym PESEL) są przetwarzane wyłącznie lokalnie w Twojej przeglądarce i nie są przesyłane do Administratora. Plik PDF jest generowany na Twoim urządzeniu. Formularz jest przechowywany wyłącznie w pamięci bieżącej karty przeglądarki (sessionStorage) i jest usuwany po jej zamknięciu lub po kliknięciu „Wyczyść moje dane”.</p>
     <p><strong>Płatności.</strong> Płatność obsługuje zewnętrzny operator płatności (Stripe), który przetwarza dane płatnicze jako odrębny administrator. Administrator otrzymuje od operatora dane transakcji (np. adres e-mail, kwotę, identyfikator płatności) w celu wykonania umowy (art. 6 ust. 1 lit. b RODO) oraz realizacji obowiązków podatkowych i rachunkowych (art. 6 ust. 1 lit. c RODO). W pamięci przeglądarki (localStorage) zapisywany jest wyłącznie losowy identyfikator zamówienia i identyfikator płatności – bez danych osobowych – aby umożliwić ponowne pobranie opłaconego pliku.</p>
     <p><strong>Hosting.</strong> Dostawca hostingu może rejestrować techniczne dane połączeń (np. adres IP, czas żądania) w celu zapewnienia bezpieczeństwa serwisu (art. 6 ust. 1 lit. f RODO).</p>
     <p><strong>Linki partnerskie.</strong> Po kliknięciu linku do porównywarki ubezpieczeń przechodzisz na stronę partnera, który przetwarza dane na podstawie własnej polityki prywatności.</p>
     <p><strong>Twoje prawa.</strong> Przysługuje Ci prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, sprzeciwu oraz skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
-    <p class="text-xs text-slate-400">Wzór polityki – zaktualizuj ją, jeśli dodasz analitykę, piksele reklamowe lub newsletter.</p>
+    <p class="text-xs text-slate-500">Wzór polityki – zaktualizuj ją, jeśli dodasz analitykę, piksele reklamowe lub newsletter.</p>
   </div>
 </dialog>
 
@@ -646,6 +669,6 @@
 <noscript><div class="noscript-bar">Kalkulator i generator wniosku wymagają włączonej obsługi JavaScript.</div></noscript>
 
 <script src="assets/config.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=20261129"></script>
 </body>
 </html>
