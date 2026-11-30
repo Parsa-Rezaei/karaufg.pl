@@ -28,9 +28,14 @@
   const IS_LOCAL = location.protocol === 'file:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const DEMO = !CONFIG.paymentUrl && IS_LOCAL;
   const SALES_CONFIGURED = !!CONFIG.paymentUrl && !!CONFIG.verifyEndpoint;
+  function bannerOf(b) {
+    if (!b || typeof b !== 'object') return null;
+    const href = httpsUrl(b.href), src = httpsUrl(b.src), w = Math.round(+b.width), h = Math.round(+b.height);
+    return href && src && w > 0 && h > 0 && w <= 2000 && h <= 2000 ? { href, src, width: w, height: h, alt: str(b.alt, '') } : null;
+  }
   // Boksy partnerskie (np. porównywarki OC): tylko z adresem https, maks. 2, wyświetlane wyłącznie pod wynikiem.
   const AFFILIATES = Object.freeze((Array.isArray(RAW.affiliates) ? RAW.affiliates : [])
-    .map(a => (a && typeof a === 'object') ? { id: str(a.id, ''), text: str(a.text, ''), url: httpsUrl(a.url) } : null)
+    .map(a => (a && typeof a === 'object') ? { id: str(a.id, ''), text: str(a.text, ''), url: httpsUrl(a.url), banner: bannerOf(a.banner) } : null)
     .filter(a => a && a.text && a.url).slice(0, 2));
 
   /* =====================================================================
@@ -1068,7 +1073,9 @@
     const box = $('#affBox');
     if (!box) return;
     if (!show || !AFFILIATES.length) { box.hidden = true; box.innerHTML = ''; return; }
-    box.innerHTML = AFFILIATES.map(a => `<a href="${esc(a.url)}" target="_blank" rel="sponsored noopener" data-aff-id="${esc(a.id)}" class="card flex min-h-11 items-center justify-between gap-3 hover:ring-teal-700"><span><span class="block font-semibold text-slate-900">${esc(a.text)}</span><span class="block text-xs text-slate-600">link partnerski / reklama</span></span><span aria-hidden="true" class="text-teal-700">→</span></a>`).join('');
+    box.innerHTML = AFFILIATES.map(a => a.banner
+      ? `<div class="grid gap-1" data-aff-id="${esc(a.id)}"><span class="text-xs text-slate-600">Reklama</span><a href="${esc(a.banner.href)}" target="_blank" rel="sponsored noopener" class="block rounded-xl overflow-hidden ring-1 ring-slate-200 hover:ring-teal-700"><img src="${esc(a.banner.src)}" width="${a.banner.width}" height="${a.banner.height}" alt="${esc(a.banner.alt)}" loading="lazy" class="block max-w-full h-auto"></a></div>`
+      : `<a href="${esc(a.url)}" target="_blank" rel="sponsored noopener" data-aff-id="${esc(a.id)}" class="card flex min-h-11 items-center justify-between gap-3 hover:ring-teal-700"><span><span class="block font-semibold text-slate-900">${esc(a.text)}</span><span class="block text-xs text-slate-600">link partnerski / reklama</span></span><span aria-hidden="true" class="text-teal-700">→</span></a>`).join('');
     box.hidden = false;
   }
   function applyConfigText() {

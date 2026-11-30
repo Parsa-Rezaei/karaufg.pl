@@ -75,7 +75,9 @@ async function newPage(browser, opts = {}) {
   page.on('pageerror', e => page.errors.push(String(e)));
   // Chrome ignoruje nagłówek COOP na testowym hoście http (na produkcji jest HTTPS) – to nie jest błąd aplikacji.
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Cross-Origin-Opener-Policy header has been ignored')) page.errors.push(m.text()); });
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|kara\.test)(:\d+)?\/|data:|blob:)/.test(u)) page.external.push(u); });
+  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|kara\.test)(:\d+)?\/|data:|blob:|https:\/\/partner\.rankomat\.pl\/tracking\/media\/)/.test(u)) page.external.push(u); });
+  // baner partnera (Rankomat) – w testach podstawiamy obrazek 1x1, bez sieci
+  await context.route('https://partner.rankomat.pl/tracking/media/**', r => r.fulfill({ contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
   return { context, page };
 }
 async function pdfText(download, name) {

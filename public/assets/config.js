@@ -22,7 +22,16 @@ window.KARAOC_CONFIG = Object.freeze({
   // Boksy partnerskie pod wynikiem kalkulatora (maks. 2). Pusty url = boks ukryty.
   // Linki otwierają się w nowej karcie z rel="sponsored noopener" i etykietą „link partnerski / reklama”.
   affiliates: Object.freeze([
-    Object.freeze({ id: 'oc-rankomat', text: 'Kup OC i uniknij kolejnej kary – porównaj oferty', url: '' }),
+    Object.freeze({
+      id: 'oc-rankomat', text: 'Kup OC i uniknij kolejnej kary – porównaj oferty',
+      url: 'https://partner.rankomat.pl/tracking/click/cdbace447d26cdb38afd4b76acd0bca1',
+      // Baner graficzny (zamiast tekstu). Obraz musi być z hosta dozwolonego w CSP img-src (partner.rankomat.pl).
+      banner: Object.freeze({
+        href: 'https://partner.rankomat.pl/tracking/click/831e334deed6193d6366599ba245e49f',
+        src: 'https://partner.rankomat.pl/tracking/media/831e334deed6193d6366599ba245e49f',
+        width: 750, height: 200, alt: 'Porownaj ceny OC/AC w Rankomat'
+      })
+    }),
     Object.freeze({ id: 'oc-mubi', text: 'Porównaj ceny OC w kilka minut', url: '' })
   ]),
 
