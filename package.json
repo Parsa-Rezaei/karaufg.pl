@@ -4,7 +4,9 @@
   "private": true,
   "description": "Kalkulator kary UFG za brak OC 2025/2026 + generator wniosku PDF do UFG (raty, umorzenie, odwołanie).",
   "scripts": {
+    "build": "npm run build:css && npm run build:sitemap",
     "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o public/assets/styles.css --minify",
+    "build:sitemap": "node scripts/build-sitemap.js",
     "vendor:pdfmake": "node scripts/vendor-pdfmake.js",
     "test:verify": "node tests/verify.test.mjs",
     "test:e2e": "node tests/e2e.test.js",

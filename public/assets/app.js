@@ -139,7 +139,12 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   function u(s) { return String(s == null ? '' : s).replace(/\*/g, '').trim(); } // dane użytkownika bez znaczników pogrubienia
   function ratyPhrase(n) { return `${n} ${plural(n, 'nieoprocentowaną ratę miesięczną', 'nieoprocentowane raty miesięczne', 'nieoprocentowanych rat miesięcznych')}`; }
-  function num(v) { const n = parseFloat(String(v == null ? '' : v).replace(',', '.').replace(/\s/g, '')); return isFinite(n) ? n : 0; }
+  // Kwoty wpisywane po polsku: „3200,50”, „3 200,50”, „3.200,50” albo „3200.50”.
+  function num(v) {
+    let t = String(v == null ? '' : v).replace(/[\s\u00a0]/g, '').replace(/zł$/i, '');
+    if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+    const n = parseFloat(t); return isFinite(n) ? n : 0;
+  }
   function pos(v) { return Math.min(MAX_AMOUNT, Math.max(0, num(v))); }
   function int(v, d = 0) { const n = parseInt(v, 10); return isFinite(n) ? n : d; }
   function zl(n) { const c = Math.round(n * 100); return (c % 100 ? nf2.format(c / 100) : nf0.format(c / 100)) + ' zł'; }
@@ -427,7 +432,7 @@
      MODUŁ 2 – KREATOR WNIOSKU
      ===================================================================== */
   function buildBudgetFields() {
-    const mk = ([k, label]) => `<div><label class="lbl text-xs" for="f_${k}">${label}</label><input id="f_${k}" data-f="${k}" type="number" min="0" step="0.01" inputmode="decimal" class="field" placeholder="0"></div>`;
+    const mk = ([k, label]) => `<div><label class="lbl text-xs" for="f_${k}">${label}</label><input id="f_${k}" data-f="${k}" type="text" inputmode="decimal" maxlength="12" autocomplete="off" class="field" placeholder="0"></div>`;
     $('#incomeFields').innerHTML = INCOME_FIELDS.map(mk).join('');
     $('#expenseFields').innerHTML = EXPENSE_FIELDS.map(mk).join('');
   }
@@ -898,7 +903,7 @@
     }
     return pdfMakePromise;
   }
-  function safeName(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); }
+  function safeName(s) { return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l').replace(/Ł/g, 'L').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 41).replace(/-[^-]*$/, m => (m.length > 1 && s.length > 40 ? '' : m)).slice(0, 40).replace(/-$/, ''); }
   async function downloadPdf(kind) {
     if (!isUnlocked()) { if (kind === 'letter') onBuy(); return; }
     const blocks = kind === 'instr' ? buildInstructions() : buildLetter();

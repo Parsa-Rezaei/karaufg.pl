@@ -135,9 +135,9 @@ async function fillApplicant(page) {
     const blocks = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => JSON.parse(s.textContent));
     const faq = blocks.find(b => b['@type'] === 'FAQPage');
     const dom = Array.from(document.querySelectorAll('#faq details')).map(d => ({ q: d.querySelector('h3').textContent.trim(), a: d.querySelector('p').textContent.trim() }));
-    return { types: blocks.map(b => b['@type']), faq: faq.mainEntity.map(e => ({ q: e.name, a: e.acceptedAnswer.text })), dom };
+    return { types: blocks.flatMap(b => b['@graph'] ? b['@graph'].map(x => x['@type']) : [b['@type']]), faq: faq.mainEntity.map(e => ({ q: e.name, a: e.acceptedAnswer.text })), dom };
   });
-  check('JSON-LD types', JSON.stringify(seo.types) === '["SoftwareApplication","FAQPage"]');
+  check('JSON-LD types', JSON.stringify(seo.types) === '["WebSite","Organization","WebApplication","WebPage","FAQPage"]', seo.types);
   check('FAQ JSON-LD identical to visible FAQ', seo.faq.length === seo.dom.length && seo.faq.every((e, i) => e.q === seo.dom[i].q && e.a === seo.dom[i].a));
 
   /* ======================= 3. Funkcje (tryb demo – tylko lokalnie) ======================= */

@@ -36,6 +36,10 @@
 }
 
 .doc { font-family: "Times New Roman", Georgia, serif; }
+/* fieldset domyślnie rozciąga się do szerokości treści – na telefonie podgląd pisma poszerzał stronę */
+fieldset { min-width: 0; }
+.doc { overflow-wrap: anywhere; }
+.doc table { table-layout: fixed; }
 .doc p { text-align: justify; }
 .locked-blur { filter: blur(4px); user-select: none; pointer-events: none; }
 dialog::backdrop { background: rgba(15, 23, 42, .55); }
