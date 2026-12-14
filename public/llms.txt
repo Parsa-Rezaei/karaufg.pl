@@ -15,11 +15,11 @@ Ostatnia aktualizacja: 2026-12-14. Stan prawny na: 14 grudnia 2026 r.
 ## Strony
 
 - [Kalkulator kary UFG](https://karaufg.pl/): oblicza karę za brak OC, raty i przygotowuje wniosek PDF do UFG (raty, umorzenie, odwołanie).
-- [Kara UFG 2026 – stawki i sposób obliczenia](https://karaufg.pl/kara-ufg-2026.html): tabela stawek, wzór, kara za 3 dni, motocykl, przełom roku.
-- [Kara UFG na raty](https://karaufg.pl/raty-kary-ufg.html): jak zapłacić karę i złożyć wniosek o raty lub odroczenie.
-- [Odwołanie od kary UFG i umorzenie](https://karaufg.pl/odwolanie-od-kary-ufg.html): kiedy się odwołać, dokumenty, sąd, umorzenie.
-- [O serwisie i kontakt](https://karaufg.pl/kontakt.html): kto prowadzi serwis, kontakt, reklama.
-- [Prywatność i cookies](https://karaufg.pl/polityka-prywatnosci.html)
+- [Kara UFG 2026 – stawki i sposób obliczenia](https://karaufg.pl/kara-ufg-2026): tabela stawek, wzór, kara za 3 dni, motocykl, przełom roku.
+- [Kara UFG na raty](https://karaufg.pl/raty-kary-ufg): jak zapłacić karę i złożyć wniosek o raty lub odroczenie.
+- [Odwołanie od kary UFG i umorzenie](https://karaufg.pl/odwolanie-od-kary-ufg): kiedy się odwołać, dokumenty, sąd, umorzenie.
+- [O serwisie i kontakt](https://karaufg.pl/kontakt): kto prowadzi serwis, kontakt, reklama.
+- [Prywatność i cookies](https://karaufg.pl/polityka-prywatnosci)
 
 ## Źródła
 
