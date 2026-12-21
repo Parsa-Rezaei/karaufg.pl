@@ -32,7 +32,17 @@ window.KARAOC_CONFIG = Object.freeze({
         width: 750, height: 200, alt: 'Porownaj ceny OC/AC w Rankomat'
       })
     }),
-    Object.freeze({ id: 'oc-mubi', text: 'Porównaj ceny OC w kilka minut', url: '' })
+    // Ominimo (Awin) – kwadratowy baner 1200x1200 pokazywany w szerokości ok. 300 px (displayWidth).
+    // Obraz idzie przez www.awin1.com i jest przekierowywany na a1.awin1.com – oba hosty są dozwolone w CSP img-src.
+    Object.freeze({
+      id: 'oc-ominimo', text: 'Ominimo: sprawdź cenę OC online',
+      url: 'https://www.awin1.com/cread.php?s=5004190&v=131728&q=624298&r=3171679&clickref=karaufg',
+      banner: Object.freeze({
+        href: 'https://www.awin1.com/cread.php?s=5004190&v=131728&q=624298&r=3171679&clickref=karaufg',
+        src: 'https://www.awin1.com/cshow.php?s=5004190&v=131728&q=624298&r=3171679',
+        width: 1200, height: 1200, displayWidth: 300, alt: 'Ominimo: sprawdz cene OC online'
+      })
+    })
   ]),
 
   // Dane sprzedawcy do regulaminu i polityki prywatności.
