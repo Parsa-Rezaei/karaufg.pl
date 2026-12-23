@@ -54,7 +54,7 @@ window.KARAOC_CONFIG = Object.freeze({
   }),
 
   ufgAddress: 'Zarząd\nUbezpieczeniowego Funduszu Gwarancyjnego\nul. Płocka 9/11\n01-231 Warszawa',
-  lawDate: 'październik 2026',
+  lawDate: '23 grudnia 2026 r.',
 
   // Płaca minimalna – dopisz kolejny rok (np. 2027: XXXX) po ogłoszeniu rozporządzenia.
   minWage: Object.freeze({ 2025: 4666, 2026: 4806 })

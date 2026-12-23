@@ -10,7 +10,7 @@
     "vendor:pdfmake": "node scripts/vendor-pdfmake.js",
     "test:verify": "node tests/verify.test.mjs",
     "test:e2e": "node tests/e2e.test.js",
-    "test": "node tests/verify.test.mjs && node tests/e2e.test.js"
+    "test": "node tests/seo.test.js && node tests/verify.test.mjs && node tests/e2e.test.js"
   },
   "devDependencies": {
     "pdfmake": "0.2.20",

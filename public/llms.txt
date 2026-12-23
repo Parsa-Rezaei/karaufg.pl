@@ -1,28 +1,38 @@
 # karaufg.pl
 
-> Niezależny kalkulator kary UFG (Ubezpieczeniowy Fundusz Gwarancyjny) za brak obowiązkowego OC w 2026 r. z poradnikami, co zrobić po otrzymaniu wezwania. To nie jest strona UFG ani strona rządowa i nie jest to porada prawna.
+> Niezależny kalkulator kary UFG (Ubezpieczeniowy Fundusz Gwarancyjny) za brak obowiązkowego OC w 2026 i 2027 r. z poradnikami, co zrobić po otrzymaniu wezwania. To nie jest strona UFG ani strona rządowa i nie jest to porada prawna.
 
-Ostatnia aktualizacja: 2026-12-14. Stan prawny na: 14 grudnia 2026 r.
+Ostatnia aktualizacja: 2026-12-23. Stan prawny na: 23 grudnia 2026 r. Źródła urzędowe odczytano tego dnia.
 
-## Najważniejsze fakty (2026)
+## Najważniejsze zasady (2026)
 
-- Kara za brak OC dla samochodu osobowego: 1920 zł (przerwa do 3 dni), 4810 zł (4–14 dni), 9610 zł (ponad 14 dni).
-- Samochód ciężarowy, ciągnik samochodowy, autobus: 2880 / 7210 / 14 420 zł. Pozostałe pojazdy (motocykl, motorower, przyczepa, quad, ciągnik rolniczy): 320 / 800 / 1600 zł. OC rolników: 480 zł. Budynki rolnicze: 1200 zł.
-- Wzór: płaca minimalna (4806 zł w 2026 r.) × mnożnik pojazdu (2, 3 lub 1/3) × 20% / 50% / 100% zależnie od długości przerwy, zaokrąglone do 10 zł (art. 88 ustawy).
-- Okres bez OC ocenia się osobno w każdym roku kalendarzowym (art. 88 ust. 3) – przerwa na przełomie roku może oznaczać dwie opłaty.
-- Na zapłatę lub przedstawienie dokumentów jest 30 dni od doręczenia wezwania (art. 90). UFG może umorzyć opłatę lub rozłożyć ją na raty (art. 94).
+- Kara za brak OC dla samochodu osobowego: 1 920 zł (przerwa do 3 dni), 4 810 zł (4–14 dni), 9 610 zł (ponad 14 dni).
+- Samochód ciężarowy, ciągnik samochodowy, autobus: 2 880 zł / 7 210 zł / 14 420 zł. Pozostałe pojazdy (motocykl, motorower, przyczepa, quad, ciągnik rolniczy): 320 zł / 800 zł / 1 600 zł. OC rolników: 480 zł. Budynki rolnicze: 1 200 zł. Kwoty wyliczone ze wzoru z art. 88 ustawy i płacy minimalnej 4806 zł.
+- Wzór (art. 88 ust. 2, 3 i 5): płaca minimalna × mnożnik pojazdu (2, 3 lub 1/3) × 20% (do 3 dni) / 50% (do 14 dni) / 100% (ponad 14 dni), zaokrąglone do 10 zł. Okres bez OC odnosi się do każdego roku kalendarzowego.
+- Na zapłatę lub przedstawienie dokumentów jest 30 dni od doręczenia wezwania (art. 90 ust. 1). UFG może umorzyć opłatę lub udzielić ulgi w spłacie (art. 94 ust. 1); ustawa nie określa maksymalnej liczby rat.
+
+## 2027
+
+- Płaca minimalna od 1 stycznia 2027 r.: 4950 zł (rozporządzenie Rady Ministrów z 14 września 2026 r., Dz.U. 2026 poz. 1213).
+- Oficjalne stawki kary na 2027 r. UFG ogłasza do 3 stycznia 2027 r. (art. 88 ust. 3a) – do tego czasu kwoty na 2027 r. to tylko prognoza ze wzoru, nie dane UFG.
 
 ## Strony
 
-- [Kalkulator kary UFG](https://karaufg.pl/): oblicza karę za brak OC, raty i przygotowuje wniosek PDF do UFG (raty, umorzenie, odwołanie).
-- [Kara UFG 2026 – stawki i sposób obliczenia](https://karaufg.pl/kara-ufg-2026): tabela stawek, wzór, kara za 3 dni, motocykl, przełom roku.
-- [Kara UFG na raty](https://karaufg.pl/raty-kary-ufg): jak zapłacić karę i złożyć wniosek o raty lub odroczenie.
-- [Odwołanie od kary UFG i umorzenie](https://karaufg.pl/odwolanie-od-kary-ufg): kiedy się odwołać, dokumenty, sąd, umorzenie.
-- [O serwisie i kontakt](https://karaufg.pl/kontakt): kto prowadzi serwis, kontakt, reklama.
-- [Prywatność i cookies](https://karaufg.pl/polityka-prywatnosci)
+- [Kalkulator kary UFG](https://karaufg.pl/): oblicza karę za brak OC, raty i przygotowuje wniosek PDF do UFG.
+- [Kara UFG 2026 – stawki i jak je obliczyć](https://karaufg.pl/kara-ufg-2026): tabela stawek, wzór, przykłady, motocykl, kara za 3 dni.
+- [Kara UFG 2027 – płaca minimalna i prognoza](https://karaufg.pl/stawki-kary-ufg-2027): płaca minimalna 4950 zł, prognoza oznaczona jako wyliczenie.
+- [Kara UFG na raty – termin i płatność](https://karaufg.pl/raty-kary-ufg): 30 dni, wymagalność, egzekucja, przedawnienie, raty.
+- [Wniosek do UFG o raty](https://karaufg.pl/wniosek-o-raty-ufg): elementy pisma, przykłady, załączniki.
+- [Umorzenie kary UFG](https://karaufg.pl/umorzenie-kary-ufg): art. 94, dokumenty, różnica względem odwołania.
+- [Odwołanie od kary UFG](https://karaufg.pl/odwolanie-od-kary-ufg): dokumenty, termin 30 dni, sąd.
+- [Regulamin](https://karaufg.pl/regulamin), [Polityka prywatności](https://karaufg.pl/polityka-prywatnosci), [O serwisie i kontakt](https://karaufg.pl/kontakt)
 
 ## Źródła
 
-- Ustawa z dnia 22 maja 2003 r. o ubezpieczeniach obowiązkowych, Ubezpieczeniowym Funduszu Gwarancyjnym i Polskim Biurze Ubezpieczycieli Komunikacyjnych, t.j. Dz.U. 2026 poz. 783, art. 10, 88, 90, 94: https://eli.gov.pl/eli/DU/2026/783
-- Rozporządzenie Rady Ministrów z dnia 11 września 2025 r. w sprawie wysokości minimalnego wynagrodzenia za pracę oraz wysokości minimalnej stawki godzinowej w 2026 r. (Dz.U. 2025 poz. 1242): https://eli.gov.pl/eli/DU/2025/1242
-- Ubezpieczeniowy Fundusz Gwarancyjny – opłata za brak OC: https://www.ufg.pl/infoportal/faces/oracle/webcenter/portalapp/pagehierarchy/Page259.jspx
+- Ustawa z 22 maja 2003 r. o ubezpieczeniach obowiązkowych, UFG i PBUK, tekst jednolity Dz.U. 2026 poz. 783: https://eli.gov.pl/eli/DU/2026/783
+- Płaca minimalna 2027 (4950 zł), Dz.U. 2026 poz. 1213: https://eli.gov.pl/eli/DU/2026/1213
+- Płaca minimalna 2026 (4806 zł), Dz.U. 2025 poz. 1242: https://eli.gov.pl/eli/DU/2025/1242
+
+## Zastrzeżenie
+
+Serwis ma charakter informacyjny. Wiążąca jest kwota i treść wezwania UFG.

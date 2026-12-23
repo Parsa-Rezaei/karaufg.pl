@@ -365,18 +365,7 @@
     const notes = [];
     if (r.crossYear) {
       const n = r.segments.length;
-      let maxInfo = '';
-      if (!r.flat) {
-        const maxA = r.segments.map(sg => feeFor(inp.category, sg.year, 15)), maxB = r.segments.map(sg => feeFor(inp.category, Math.max(sg.year, inp.detectionYear), 15));
-        if (!maxA.includes(null) && !maxB.includes(null)) {
-          const sA = maxA.reduce((a, b) => a + b, 0), sB = maxB.reduce((a, b) => a + b, 0);
-          maxInfo = ` Gdyby przerwa przekroczyła 14 dni w każdym z tych lat, łączna kwota wyniosłaby ${zl(sA)}${sB !== sA ? ` (stawki z roku przerwy) lub ${zl(sB)} (stawki z roku stwierdzenia)` : ''}.`;
-        }
-      }
-      notes.push(`<div class="rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200 text-sm text-slate-900"><p class="font-semibold">⚠ Pułapka przełomu roku</p><p class="mt-1">Twoja przerwa obejmuje ${n} ${plural(n, 'rok kalendarzowy', 'lata kalendarzowe', 'lat kalendarzowych')}. Zgodnie z art. 88 ust. 3 ustawy okres bez ochrony ocenia się osobno w każdym roku – UFG może naliczyć <strong>${n} ${plural(n, 'opłatę', 'odrębne opłaty', 'odrębnych opłat')}</strong> (np. w osobnych wezwaniach).${maxInfo}</p></div>`);
-    }
-    if (!r.unknownB && r.totalB !== r.totalA) {
-      notes.push(`<div class="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 text-sm text-slate-900"><p class="font-bold">Wariant: stawki z roku stwierdzenia (${inp.detectionYear} r.) – ${zl(r.totalB)}</p><p class="mt-1">Źródła są rozbieżne, czy za przerwę z wcześniejszego roku, wykrytą później, UFG stosuje stawkę z roku przerwy, czy z roku stwierdzenia. Porównaj obie kwoty z wezwaniem – jeśli UFG zastosował wyższą, zapytaj o podstawę wyliczenia.</p></div>`);
+      notes.push(`<div class="rounded-2xl bg-teal-50 p-4 ring-1 ring-teal-200 text-sm text-slate-900"><p class="font-semibold">Przerwa obejmuje ${n} ${plural(n, 'rok kalendarzowy', 'lata kalendarzowe', 'lat kalendarzowych')}</p><p class="mt-1">Art. 88 ust. 3 ustawy odnosi okres bez ochrony do każdego roku kalendarzowego, dlatego kalkulator pokazuje każdy rok osobno. Jak UFG naliczy opłatę przy przerwie na przełomie roku, wynika z wezwania – porównaj w nim okres i kwotę ze swoimi danymi.</p></div>`);
     }
     if (r.unknownA.length) notes.push(`<div class="rounded-2xl bg-slate-100 p-4 text-sm">Brak stawek dla roku ${r.unknownA.join(', ')}. UFG ogłasza wysokość opłat na dany rok do 3 stycznia (art. 88 ust. 3a).</div>`);
     if (inp.ongoing) {
@@ -402,7 +391,7 @@
     const late = dl.daysLeft < 0;
     const cls = late ? 'bg-red-50 ring-red-200 text-red-900' : dl.daysLeft <= 7 ? 'bg-amber-50 ring-amber-300 text-slate-900' : 'bg-teal-50 ring-teal-200 text-slate-900';
     const head = late ? `Termin z wezwania minął ${dni(-dl.daysLeft)} temu` : dl.daysLeft === 0 ? 'Termin upływa dziś' : `Pozostało ${dni(dl.daysLeft)}`;
-    const shift = dl.shifted ? ` Termin nominalny (${fmtDate(dl.nominal)}) przypada na dzień wolny od pracy – zgodnie z art. 115 k.c. może upłynąć w najbliższy dzień roboczy, ale dla bezpieczeństwa działaj wcześniej.` : '';
+    const shift = dl.shifted ? ` Termin nominalny (${fmtDate(dl.nominal)}) przypada na dzień wolny od pracy – nie licz na jego przesunięcie, działaj wcześniej.` : '';
     const what = late ? ' Opłata mogła stać się wymagalna – złóż pismo niezwłocznie i poproś o nieskierowanie sprawy do egzekucji.' : ' Do tego dnia zapłać, przedstaw dokumenty albo złóż wniosek o ulgę.';
     return `<div class="rounded-2xl p-4 ring-1 text-sm ${cls}"><p class="font-semibold">${head}</p><p class="mt-1">30 dni od doręczenia wezwania: <strong>${fmtDate(dl.effective)} (${weekday(dl.effective)})</strong>.${shift}${what}</p></div>`;
   }
@@ -419,7 +408,7 @@
     const p = installmentPlan(amount, n);
     $('#r_rate').textContent = n === 1 ? zl2(p.total) : zl2(p.rate) + ' / mies.';
     $('#r_summary').textContent = n === 1 ? 'Jednorazowa zapłata całej kwoty.' :
-      (p.last === p.rate ? `${n} równych rat po ${zl2(p.rate)} = ${zl2(p.total)} (0% odsetek).` : `${n - 1} × ${zl2(p.rate)} + ostatnia rata ${zl2(p.last)} = ${zl2(p.total)} (0% odsetek).`);
+      (p.last === p.rate ? `${n} równych rat po ${zl2(p.rate)} = ${zl2(p.total)}.` : `${n - 1} × ${zl2(p.rate)} + ostatnia rata ${zl2(p.last)} = ${zl2(p.total)}.`);
     let left = p.total, html = '';
     for (let i = 1; i <= n; i++) {
       const amt = i === n ? p.last : p.rate;
@@ -788,13 +777,13 @@
     B.push({ t: 'p', text: 'Dołączaj kopie dokumentów – oryginały zachowaj u siebie. Na kopiach nie zakrywaj danych potrzebnych do identyfikacji sprawy.' });
     B.push({ t: 'h', level: 2, text: '4. Jak złożyć pismo' });
     B.push({ t: 'ul', items: [
-      'Elektronicznie przez Portal UFG (login.ufg.pl), jeżeli Twoja sprawa jest tam dostępna – zalogowanie umożliwia hasło z listu od UFG lub założone konto. Dołącz skan podpisanego pisma i załączników.',
+      'Sposobem wskazanym w wezwaniu UFG – jeśli wezwanie przewiduje kanał elektroniczny, możesz z niego skorzystać; dołącz wtedy skan podpisanego pisma i załączników.',
       'Listem poleconym za zwrotnym potwierdzeniem odbioru na adres podany w wezwaniu. Zachowaj dowód nadania i kopię całej przesyłki.'
     ] });
     B.push({ t: 'h', level: 2, text: '5. Co dalej' });
     B.push({ t: 'ul', items: [
-      'UFG rozpatruje każdą sprawę indywidualnie. Odpowiedź otrzymasz na adres korespondencyjny (lub w Portalu UFG).',
-      'Rozstrzygnięcie Zarządu UFG w sprawie umorzenia lub ulgi w spłacie jest – zgodnie ze Statutem UFG – ostateczne. Jeśli UFG przyzna raty, płać je terminowo.',
+      'UFG rozpatruje każdą sprawę indywidualnie. Odpowiedź otrzymasz na adres korespondencyjny.',
+      'UFG rozpatruje wniosek o ulgę według własnych zasad (art. 94 ustawy) – sprawdź w odpowiedzi, jakie dalsze kroki przysługują. Jeśli UFG przyzna raty, płać je terminowo.',
       'Jeśli kwestionujesz sam obowiązek ubezpieczenia, możesz wnieść do sądu powszechnego powództwo o ustalenie spełnienia lub nieistnienia obowiązku ubezpieczenia (art. 10 ust. 2 ustawy) – rozważ konsultację z prawnikiem lub punktem nieodpłatnej pomocy prawnej.',
       'Jeżeli nadal nie masz OC – zawrzyj umowę natychmiast. Każdy nowy rok kalendarzowy bez ochrony to ryzyko kolejnej opłaty.'
     ] });

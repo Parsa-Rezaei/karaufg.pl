@@ -110,6 +110,8 @@ async function fillApplicant(page) {
     o.ex2 = K.calculate({ category: 'osobowy', start: '2025-12-01', end: '2026-01-31', detectionYear: 2026 });
     o.d4 = K.calculate({ category: 'osobowy', start: '2026-03-01', end: '2026-03-04', detectionYear: 2026 });
     o.d15 = K.calculate({ category: 'ciezarowy', start: '2026-03-01', end: '2026-03-15', detectionYear: 2026 });
+    const cc = (cat, days) => K.calculate({ category: cat, start: '2026-03-01', end: '2026-03-' + String(days).padStart(2, '0'), detectionYear: 2026 }).totalA;
+    o.cases = { car2: cc('osobowy', 2), car3: cc('osobowy', 3), car4: cc('osobowy', 4), car10: cc('osobowy', 10), car14: cc('osobowy', 14), car15: cc('osobowy', 15), car20: cc('osobowy', 20), truck20: cc('ciezarowy', 20), moto10: cc('pozostale', 10), moto3: cc('pozostale', 3), moto15: cc('pozostale', 15) };
     o.badCat = K.calculate({ category: '__proto__', start: '2026-03-01', end: '2026-03-04', detectionYear: 2026 });
     o.plan = K.installmentPlan(9610, 24);
     o.dl2 = K.deadlineInfo('2026-10-02', '2026-10-24');
@@ -123,6 +125,8 @@ async function fillApplicant(page) {
   check('cross-year 14 280 / 14 420', unit.ex1.totalA === 14280 && unit.ex1.totalB === 14420);
   check('cross-year max 18 940 / 19 220', unit.ex2.totalA === 18940 && unit.ex2.totalB === 19220);
   check('thresholds 4 days = 4810, truck 15 days = 14420', unit.d4.totalA === 4810 && unit.d15.totalA === 14420);
+  check('car 2/3 days = 1920; 4/10/14 days = 4810; 15/20 days = 9610', [unit.cases.car2, unit.cases.car3].every(v => v === 1920) && [unit.cases.car4, unit.cases.car10, unit.cases.car14].every(v => v === 4810) && [unit.cases.car15, unit.cases.car20].every(v => v === 9610), unit.cases);
+  check('truck 20 days = 14420; motorcycle 3/10/15 days = 320/800/1600', unit.cases.truck20 === 14420 && unit.cases.moto3 === 320 && unit.cases.moto10 === 800 && unit.cases.moto15 === 1600, unit.cases);
   check('invalid category is sanitised (no crash)', unit.badCat.totalA === 4810, unit.badCat);
   check('installments 400,42 + 400,34', unit.plan.rate === 400.42 && unit.plan.last === 400.34);
   check('deadline moved off holiday', unit.dl2.effective === '2026-11-02');
@@ -134,11 +138,12 @@ async function fillApplicant(page) {
   console.log('SEO');
   const seo = await page.evaluate(() => {
     const blocks = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).map(s => JSON.parse(s.textContent));
-    const faq = blocks.find(b => b['@type'] === 'FAQPage');
+    const graph = blocks.flatMap(b => b['@graph'] ? b['@graph'] : [b]);
+    const faq = graph.find(b => b['@type'] === 'FAQPage');
     const dom = Array.from(document.querySelectorAll('#faq details')).map(d => ({ q: d.querySelector('h3').textContent.trim(), a: d.querySelector('p').textContent.trim() }));
     return { types: blocks.flatMap(b => b['@graph'] ? b['@graph'].map(x => x['@type']) : [b['@type']]), faq: faq.mainEntity.map(e => ({ q: e.name, a: e.acceptedAnswer.text })), dom };
   });
-  check('JSON-LD types', JSON.stringify(seo.types) === '["WebSite","Organization","WebApplication","WebPage","FAQPage"]', seo.types);
+  check('JSON-LD types', JSON.stringify(seo.types) === '["Organization","WebSite","WebPage","BreadcrumbList","WebApplication","FAQPage"]', seo.types);
   check('FAQ JSON-LD identical to visible FAQ', seo.faq.length === seo.dom.length && seo.faq.every((e, i) => e.q === seo.dom[i].q && e.a === seo.dom[i].a));
 
   /* ======================= 3. Funkcje (tryb demo – tylko lokalnie) ======================= */
@@ -148,7 +153,7 @@ async function fillApplicant(page) {
   await page.fill('#k_delivery', '2026-10-20');
   await page.waitForTimeout(200);
   const calcText = await page.textContent('#calcOut');
-  check('calc 14 280 zł + cross-year warning + variant 14 420', /14\s280 zł/.test(calcText) && calcText.includes('Pułapka przełomu roku') && /14\s420 zł/.test(calcText));
+  check('calc 14 280 zł per-year + neutral cross-year note, no "two fees" claim', /14\s280 zł/.test(calcText) && calcText.includes('Przerwa obejmuje 2 lata kalendarzowe') && !/Pułapka|odrębne opłaty/.test(calcText));
   check('progress bars sized via CSSOM (CSP-safe)', await page.$eval('#calcResult [data-w]', el => el.style.width.endsWith('%') && el.style.width !== '0%'));
   await page.screenshot({ path: path.join(OUT, 'desktop-calc.png') });
   await page.click('#toWizard');
