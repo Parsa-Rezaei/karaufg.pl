@@ -9,3 +9,4 @@ test-output/
 .dev.vars
 *.pem
 *.key
+__pycache__/
