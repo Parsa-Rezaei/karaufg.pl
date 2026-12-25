@@ -19,9 +19,7 @@ SELLER_ADDR = 'ul. Politechniki 3B, pok. 717, 93-590 Łódź'
 EMAIL = 'parsa.rezaei.2014@gmail.com'
 PRICE = '14,99 zł'
 
-CSP = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
-       "img-src 'self' data: https://partner.rankomat.pl https://www.awin1.com https://a1.awin1.com; font-src 'self'; "
-       "connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'")
+CSP = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://aiweblifting.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl https://www.awin1.com https://a1.awin1.com https://aiweblifting.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://aiweblifting.com wss://aiweblifting.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self' https://aiweblifting.com; media-src 'self' https://aiweblifting.com https://storage.googleapis.com"
 
 # ---------------------------------------------------------------- kwoty (wzór z art. 88, płaca minimalna z rozporządzeń)
 WAGE = {2025: 4666, 2026: 4806, 2027: 4950}
@@ -223,6 +221,7 @@ def page(path, title, desc, h1, body, crumbs=None, kind='page', faq=None, publis
 {body}
 </main>
 {FOOTER}
+<script src="https://aiweblifting.com/widget.js" data-client="karaufg-pl" data-token="5d32f719-9cf4-4590-8e4f-1f7a0ef153c7" async></script>
 </body>
 </html>
 '''
@@ -413,6 +412,7 @@ OUT['kontakt.html'] = page('/kontakt', 'O serwisie i kontakt – karaufg.pl, kal
 
 # ================================================================ POLITYKA PRYWATNOŚCI
 body = P(f'Administratorem danych jest {SELLER}, {SELLER_ADDR}, e-mail: <a class="underline underline-offset-2" href="mailto:{EMAIL}">{EMAIL}</a>.') + \
+    P('<strong>Czat i asystent głosowy AI.</strong> Na stronie działa czat tekstowy i głosowy AiWebLifting (aiweblifting.com). Odpowiada sztuczna inteligencja, nie człowiek, i może się mylić. Skrypt czatu ładuje się z serwera aiweblifting.com, który otrzymuje techniczne dane połączenia (np. adres IP). Czat może otrzymać adres i tytuł strony, tekst widoczny na stronie (do ok. 5000 znaków) oraz to, co napiszesz lub powiesz w czacie. Formularze i kalkulatory same nie wysyłają wpisanych danych, ale dane wyświetlone na ekranie (np. w wyniku lub podglądzie dokumentu) mogą trafić do czatu – to wyjątek od zapewnień, że dane zostają tylko w przeglądarce. Mikrofon działa tylko po Twojej zgodzie w przeglądarce. Czat zapisuje ustawienia i ostatnie wiadomości w pamięci przeglądarki (localStorage), od 30 minut do ok. 14 dni. Nie podawaj w czacie numeru PESEL, danych o zdrowiu, numerów kont ani haseł. Podstawa: art. 6 ust. 1 lit. f RODO (odpowiadanie na pytania użytkowników).') + \
     H2('Dane w kalkulatorze i kreatorze', 'formularze') + \
     P('Dane wpisywane do kalkulatora i kreatora wniosku (w tym PESEL) są przetwarzane <strong>wyłącznie w Twojej przeglądarce</strong> i nie są wysyłane na nasz serwer. Plik PDF powstaje na Twoim urządzeniu. Formularz jest przechowywany tylko w pamięci bieżącej karty (sessionStorage) i znika po jej zamknięciu albo po kliknięciu „Wyczyść moje dane”.') + \
     H2('Płatności', 'platnosci') + \

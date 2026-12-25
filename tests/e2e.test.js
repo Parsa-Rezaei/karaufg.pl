@@ -65,6 +65,7 @@ const server = http.createServer(async (req, res) => {
 
 async function newPage(browser, opts = {}) {
   const context = await browser.newContext({ locale: 'pl-PL', acceptDownloads: true, viewport: { width: 1280, height: 900 }, ...opts });
+  await context.route('https://aiweblifting.com/**', route => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' })); // czat AI – w testach pusty skrypt
   await context.addInitScript(() => {
     window.__csp = [];
     document.addEventListener('securitypolicyviolation', e => window.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
@@ -75,7 +76,7 @@ async function newPage(browser, opts = {}) {
   page.on('pageerror', e => page.errors.push(String(e)));
   // Chrome ignoruje nagłówek COOP na testowym hoście http (na produkcji jest HTTPS) – to nie jest błąd aplikacji.
   page.on('console', m => { if (m.type() === 'error' && !m.text().includes('Cross-Origin-Opener-Policy header has been ignored')) page.errors.push(m.text()); });
-  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|kara\.test)(:\d+)?\/|data:|blob:|https:\/\/partner\.rankomat\.pl\/tracking\/media\/|https:\/\/www\.awin1\.com\/cshow\.php)/.test(u)) page.external.push(u); });
+  page.on('request', r => { const u = r.url(); if (!/^(http:\/\/(127\.0\.0\.1|kara\.test)(:\d+)?\/|data:|blob:|https:\/\/aiweblifting\.com\/widget\.js|https:\/\/partner\.rankomat\.pl\/tracking\/media\/|https:\/\/www\.awin1\.com\/cshow\.php)/.test(u)) page.external.push(u); });
   // baner partnera (Rankomat) – w testach podstawiamy obrazek 1x1, bez sieci
   await context.route('https://www.awin1.com/cshow.php**', r => r.fulfill({ contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
   await context.route('https://partner.rankomat.pl/tracking/media/**', r => r.fulfill({ contentType: 'image/gif', body: Buffer.from('R0lGODlhAQABAAAAACw=', 'base64') }));
